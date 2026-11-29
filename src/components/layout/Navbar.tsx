@@ -9,7 +9,6 @@ import { MobileNavigation } from './MobileNavigation';
 
 interface NavbarProps {
   onOpenPosterModal: () => void;
-  onOpenLeadershipPage: () => void;
 }
 
 /**
@@ -17,10 +16,7 @@ interface NavbarProps {
  * Transparent over the Hero initially -> smooth obsidian-indigo backdrop on scroll,
  * Framer Motion active underline indicator, hover micro-interactions, and smooth section links.
  */
-export function Navbar({
-  onOpenPosterModal,
-  onOpenLeadershipPage,
-}: NavbarProps) {
+export function Navbar({ onOpenPosterModal }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('hero');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -87,10 +83,6 @@ export function Navbar({
 
   const handleNavigate = (item: NavItem) => {
     setActiveId(item.id);
-    if (item.id === 'leadership') {
-      onOpenLeadershipPage();
-      return;
-    }
     scrollToTarget(item.href);
   };
 

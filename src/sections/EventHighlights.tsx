@@ -1,27 +1,184 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { HIGHLIGHTS_CONTENT } from '../config/eventData';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import {
+  HIGHLIGHTS_CONTENT,
+  type EventExperienceItem,
+} from '../config/eventData';
 import { EDITORIAL_EASE } from '../motion/variants';
-import { ScrollTrigger } from '../motion/gsapConfig';
 import { SectionShell } from '../components/layout/SectionShell';
-import { MainGatheringPortalCard } from '../components/highlights/MainGatheringPortalCard';
-import { ExperienceUniverseOrbit } from '../components/highlights/ExperienceUniverseOrbit';
+import { ConvexCarouselCard } from '../components/highlights/ConvexCarouselCard';
+import { ExperienceDetailModal } from '../components/highlights/ExperienceDetailModal';
+
+const EXPERIENCES = HIGHLIGHTS_CONTENT.experiences;
+const TOTAL = EXPERIENCES.length;
+
+function getStepPitch(stageWidth: number) {
+  if (stageWidth >= 1024) return 315;
+  if (stageWidth >= 640) return 285;
+  return 250;
+}
 
 /**
- * Interactive 3D Event Highlights Universe ("WHAT'S WAITING FOR YOU"):
- * 1. Initial State: Prominent 3D glassmorphic/skeuomorphic "The 2nd Annual Gathering" card
- * 2. Expanded State: 7 interactive experiences orbiting a central Gathering medallion
+ * Event Highlights ("WHAT'S WAITING FOR YOU"):
+ * Direct 3D Convex-Lens continuous Left-to-Right looping carousel across all 7 experiences.
+ * Cards arc outward toward the viewer along an invisible 3D convex curve
+ * (no wireframe curve lines drawn) with pointer pause, manual steppers, and detail inspection.
  */
 export function EventHighlights() {
-  const [universeOpen, setUniverseOpen] = useState(false);
+  const [selectedItem, setSelectedItem] = useState<EventExperienceItem | null>(
+    null
+  );
+  const [paused, setPaused] = useState(false);
+  const [hovering, setHovering] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
+  const stageRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const scrollXRef = useRef(0);
+  const targetOffsetDeltaRef = useRef(0);
+  const dragStateRef = useRef<{
+    active: boolean;
+    startX: number;
+    lastX: number;
+    moved: boolean;
+  }>({ active: false, startX: 0, lastX: 0, moved: false });
+
   useEffect(() => {
-    const id = window.setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 450);
-    return () => window.clearTimeout(id);
-  }, [universeOpen]);
+    const applyConvexCurve = () => {
+      const stage = stageRef.current;
+      if (!stage) return;
+
+      const stageWidth = stage.clientWidth || 1024;
+      const pitch = getStepPitch(stageWidth);
+      const loopLen = TOTAL * pitch;
+      const halfLoop = loopLen / 2;
+      const curveSpan = Math.max(260, Math.min(stageWidth * 0.48, 600));
+
+      for (let i = 0; i < TOTAL; i++) {
+        const el = cardRefs.current[i];
+        if (!el) continue;
+
+        /* Positive scrollX moves cards seamlessly from Left -> Right */
+        const raw = ((i * pitch + scrollXRef.current) % loopLen + loopLen) % loopLen;
+        const x = raw - halfLoop;
+
+        /* Normalized position along the invisible convex lens (-1 left edge -> 0 center -> +1 right edge) */
+        const t = x / curveSpan;
+        const tClamped = Math.max(-1.45, Math.min(1.45, t));
+        const absT = Math.abs(tClamped);
+
+        /* Convex lens bow: raised & closest at center, receding gently back & down on both sides */
+        const y = -16 + tClamped * tClamped * 54;
+        const z = 115 - tClamped * tClamped * 185;
+        const scale = Math.max(0.72, 1.09 - absT * 0.26);
+        const rotateY = tClamped * 24; // Left side faces slightly left (-), right side faces slightly right (+)
+        const rotateZ = tClamped * 4.2;
+
+        /* Smooth edge fade so wraparound off-screen stays completely invisible */
+        const edgeFade = Math.max(
+          0,
+          Math.min(1, 1 - Math.max(0, absT - 0.9) * 2.1)
+        );
+
+        el.style.transform = `translate3d(calc(-50% + ${x.toFixed(
+          2
+        )}px), calc(-50% + ${y.toFixed(2)}px), ${z.toFixed(
+          1
+        )}px) rotateY(${rotateY.toFixed(2)}deg) rotateZ(${rotateZ.toFixed(
+          2
+        )}deg) scale(${scale.toFixed(3)})`;
+        el.style.zIndex = String(Math.round(50 - absT * 28));
+        el.style.opacity = edgeFade.toFixed(2);
+        el.style.pointerEvents = edgeFade < 0.12 ? 'none' : 'auto';
+      }
+    };
+
+    applyConvexCurve();
+
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      /* Smooth ease-out for Prev / Next nudges */
+      if (Math.abs(targetOffsetDeltaRef.current) > 0.25) {
+        const step = targetOffsetDeltaRef.current * Math.min(1, dt * 10);
+        scrollXRef.current += step;
+        targetOffsetDeltaRef.current -= step;
+      }
+
+      /* Continuous automatic Left -> Right drift unless paused, hovered, dragged, or modal open */
+      if (
+        !prefersReducedMotion &&
+        !paused &&
+        !hovering &&
+        !selectedItem &&
+        !dragStateRef.current.active
+      ) {
+        scrollXRef.current += dt * 78;
+      }
+
+      applyConvexCurve();
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    window.addEventListener('resize', applyConvexCurve);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', applyConvexCurve);
+    };
+  }, [prefersReducedMotion, paused, hovering, selectedItem]);
+
+  const handleStep = (direction: 'prev' | 'next') => {
+    const stageWidth = stageRef.current?.clientWidth || 1024;
+    const pitch = getStepPitch(stageWidth);
+    targetOffsetDeltaRef.current += direction === 'next' ? pitch : -pitch;
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest('button')) {
+      /* Track drag gently even starting on cards, only intercept if moved cleanly */
+      dragStateRef.current = {
+        active: true,
+        startX: e.clientX,
+        lastX: e.clientX,
+        moved: false,
+      };
+      return;
+    }
+    dragStateRef.current = {
+      active: true,
+      startX: e.clientX,
+      lastX: e.clientX,
+      moved: false,
+    };
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragStateRef.current.active) return;
+    const dx = e.clientX - dragStateRef.current.lastX;
+    dragStateRef.current.lastX = e.clientX;
+    if (Math.abs(e.clientX - dragStateRef.current.startX) > 8) {
+      dragStateRef.current.moved = true;
+    }
+    scrollXRef.current += dx;
+  };
+
+  const handlePointerUp = () => {
+    dragStateRef.current.active = false;
+  };
+
+  const handleSelectCard = (item: EventExperienceItem) => {
+    if (dragStateRef.current.moved) {
+      dragStateRef.current.moved = false;
+      return;
+    }
+    setSelectedItem(item);
+  };
 
   return (
     <SectionShell
@@ -62,26 +219,91 @@ export function EventHighlights() {
         </div>
 
         <p className="max-w-md text-sm leading-relaxed text-[#4a3824]">
-          {HIGHLIGHTS_CONTENT.note}
+          Every experience flowing across the gathering — hover any card to pause or click to inspect details.
         </p>
       </div>
 
-      {/* State Switcher: Main Portal Card <-> 3D Interactive 7-Experience Universe */}
-      <div className="mt-10 sm:mt-14">
-        <AnimatePresence mode="wait">
-          {!universeOpen ? (
-            <MainGatheringPortalCard
-              key="portal-card"
-              onExplore={() => setUniverseOpen(true)}
+      {/* 3D Convex-Lens Left-to-Right Continuous Loop Carousel (No Visible Curve Line) */}
+      <div
+        ref={stageRef}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onPointerLeave={handlePointerUp}
+        className="relative mt-8 sm:mt-10 h-[420px] sm:h-[470px] w-full overflow-hidden select-none touch-pan-y cursor-grab active:cursor-grabbing"
+        style={{ perspective: '1400px', transformStyle: 'preserve-3d' }}
+      >
+        {EXPERIENCES.map((item, idx) => (
+          <div
+            key={item.id}
+            ref={(el) => {
+              cardRefs.current[idx] = el;
+            }}
+            className="absolute top-1/2 left-1/2 will-change-transform"
+            style={{ transformStyle: 'preserve-3d' }}
+          >
+            <ConvexCarouselCard
+              item={item}
+              onSelect={handleSelectCard}
+              onHoverChange={setHovering}
             />
-          ) : (
-            <ExperienceUniverseOrbit
-              key="orbit-universe"
-              onBack={() => setUniverseOpen(false)}
-            />
-          )}
-        </AnimatePresence>
+          </div>
+        ))}
       </div>
+
+      {/* Minimal Navigation & Pause Strip */}
+      <div className="mt-4 flex items-center justify-center gap-3">
+        <button
+          type="button"
+          aria-label="Shift experiences left"
+          onClick={() => handleStep('prev')}
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#9a742b]/55 bg-[#faf2e3] text-[#1c140d] shadow-sm transition-colors hover:bg-[#171226] hover:text-[#f7d97e] cursor-pointer"
+        >
+          <ChevronLeft className="h-4 w-4" />
+        </button>
+
+        {!prefersReducedMotion && (
+          <button
+            type="button"
+            onClick={() => setPaused((prev) => !prev)}
+            className="inline-flex items-center gap-2 rounded-full border border-[#9a742b]/55 bg-[#171226] px-4 py-2 text-[11px] font-semibold tracking-[0.14em] text-[#f7d97e] uppercase transition-colors hover:bg-[#2c0e3d] cursor-pointer"
+          >
+            {paused ? (
+              <>
+                <Play className="h-3 w-3 fill-current" />
+                <span>Resume Flow</span>
+              </>
+            ) : (
+              <>
+                <Pause className="h-3 w-3" />
+                <span>Pause Flow</span>
+              </>
+            )}
+          </button>
+        )}
+
+        <button
+          type="button"
+          aria-label="Shift experiences right"
+          onClick={() => handleStep('next')}
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#9a742b]/55 bg-[#faf2e3] text-[#1c140d] shadow-sm transition-colors hover:bg-[#171226] hover:text-[#f7d97e] cursor-pointer"
+        >
+          <ChevronRight className="h-4 w-4" />
+        </button>
+      </div>
+
+      {/* Click-to-Inspect Detail Modal */}
+      <AnimatePresence>
+        {selectedItem && (
+          <ExperienceDetailModal
+            items={EXPERIENCES}
+            selectedItem={selectedItem}
+            onClose={() => setSelectedItem(null)}
+            onSelect={setSelectedItem}
+          />
+        )}
+      </AnimatePresence>
     </SectionShell>
   );
 }

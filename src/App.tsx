@@ -22,7 +22,6 @@ import { FinalCTA } from './sections/FinalCTA';
 import { Footer } from './sections/Footer';
 import { AlumniPage } from './components/invitations/AlumniPage';
 import { FacultyInvitationModal } from './components/invitations/FacultyInvitationModal';
-import { LeadershipPage } from './components/invitations/LeadershipPage';
 import { EDITORIAL_EASE } from './motion/variants';
 
 export function App() {
@@ -31,17 +30,12 @@ export function App() {
   const [alumniPageOpen, setAlumniPageOpen] = useState(
     () => typeof window !== 'undefined' && window.location.hash === '#alumni'
   );
-  const [leadershipPageOpen, setLeadershipPageOpen] = useState(
-    () => typeof window !== 'undefined' && window.location.hash === '#leadership'
-  );
   const [facultyModalOpen, setFacultyModalOpen] = useState(false);
 
   useEffect(() => {
     const syncHash = () => {
       if (window.location.hash === '#alumni') {
         setAlumniPageOpen(true);
-      } else if (window.location.hash === '#leadership') {
-        setLeadershipPageOpen(true);
       }
     };
     window.addEventListener('hashchange', syncHash);
@@ -71,22 +65,6 @@ export function App() {
     }
   };
 
-  const handleOpenLeadershipPage = () => {
-    window.history.replaceState(null, '', '#leadership');
-    setLeadershipPageOpen(true);
-  };
-
-  const handleCloseLeadershipPage = () => {
-    setLeadershipPageOpen(false);
-    if (window.location.hash === '#leadership') {
-      window.history.replaceState(
-        null,
-        '',
-        window.location.pathname + window.location.search
-      );
-    }
-  };
-
   const handleRegisterClick = () => {
     window.open(EVENT_DATA.registration.googleFormUrl, '_blank', 'noopener,noreferrer');
   };
@@ -99,10 +77,7 @@ export function App() {
 
           <ScrollProgressBar />
 
-          <Navbar
-            onOpenPosterModal={() => setPosterModalOpen(true)}
-            onOpenLeadershipPage={handleOpenLeadershipPage}
-          />
+          <Navbar onOpenPosterModal={() => setPosterModalOpen(true)} />
 
           <main>
             {/* 1. Hero (Dark) */}
@@ -131,8 +106,8 @@ export function App() {
             {/* 7. AVIOR Marquee Venue (Dark) */}
             <AviorVenue />
 
-            {/* 8. Compact Leadership Preview Strip (Old Parchment -> Opens Dedicated Leadership Page) */}
-            <LeadershipMessages onOpenLeadershipPage={handleOpenLeadershipPage} />
+            {/* 8. Leadership Messages — HOD, Patron, President (Old Parchment) */}
+            <LeadershipMessages />
 
             {/* 9. Memories Archive — Photos & Videos Together (Dark) */}
             <MemoriesArchive />
@@ -151,7 +126,7 @@ export function App() {
           </main>
 
           {/* 14. Campaign Footer */}
-          <Footer onOpenLeadershipPage={handleOpenLeadershipPage} />
+          <Footer />
 
           {/* Official Event Poster Lightbox Modal */}
           <AnimatePresence>
@@ -197,13 +172,6 @@ export function App() {
           <AnimatePresence>
             {alumniPageOpen && (
               <AlumniPage onClose={handleCloseAlumniPage} />
-            )}
-          </AnimatePresence>
-
-          {/* Dedicated Official Leadership Messages Page */}
-          <AnimatePresence>
-            {leadershipPageOpen && (
-              <LeadershipPage onClose={handleCloseLeadershipPage} />
             )}
           </AnimatePresence>
 

@@ -169,3 +169,4 @@ export function ExperienceDetailModal({
     </motion.div>
   );
 }
+
