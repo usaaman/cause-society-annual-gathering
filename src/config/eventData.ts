@@ -682,11 +682,12 @@ export const VENUE_EXPERIENCE = {
    once official portraits are supplied. Never invent names or quotes.
    ========================================================================== */
 export interface LeadershipProfile {
-  id: 'hod' | 'patron' | 'president' | 'alumni-fasih' | 'alumni-mubeen';
+  id: 'hod' | 'patron' | 'president' | 'alumni-fasih' | 'alumni-mubeen' | 'senior-muneeb';
   roleLabel: string;
   name: string;
   designation: string;
   departmentLine: string;
+  universityLine: string;
   portraitSrc: string | null;
   portraitAlt: string;
   messageParagraphs: string[];
@@ -704,8 +705,8 @@ export const LEADERSHIP_CONTENT = {
       roleLabel: '01 • Head of Department (Software Engineering)',
       name: 'Dr. Nadeem Anjum',
       designation: 'Head of Department — Software Engineering',
-      departmentLine:
-        'Department of Software Engineering • Capital University of Science & Technology (CUST)',
+      departmentLine: 'Department of Software Engineering',
+      universityLine: 'Capital University of Science & Technology (CUST)',
       portraitSrc: '/media/hod-nadeem-anjum.jpg',
       portraitAlt: 'Dr. Nadeem Anjum — Head of Department, Software Engineering, CUST',
       messageParagraphs: [
@@ -720,7 +721,8 @@ export const LEADERSHIP_CONTENT = {
       roleLabel: '02 • Patron, Cause Society',
       name: 'Syed Awais Haider',
       designation: 'Patron, CAUSE Society',
-      departmentLine: 'Department of Software Engineering & AI • CUST, Islamabad',
+      departmentLine: 'Department of Software Engineering & AI',
+      universityLine: 'Capital University of Science & Technology (CUST)',
       portraitSrc: '/media/patron-awais-haider.jpg',
       portraitAlt: 'Syed Awais Haider — Patron, CAUSE Society, CUST',
       messageParagraphs: [
@@ -735,7 +737,8 @@ export const LEADERSHIP_CONTENT = {
       roleLabel: '03 • President, Cause Society',
       name: 'Muhammad Sultan',
       designation: 'President, CAUSE Society',
-      departmentLine: 'Department of Software Engineering & AI • CUST, Islamabad',
+      departmentLine: 'Department of Software Engineering & AI',
+      universityLine: 'Capital University of Science & Technology (CUST)',
       portraitSrc: '/media/president-muhammad-sultan.jpg',
       portraitAlt: 'Muhammad Sultan — President, CAUSE Society, CUST',
       messageParagraphs: [
@@ -754,7 +757,8 @@ export const LEADERSHIP_CONTENT = {
       roleLabel: 'Ex-President, CAUSE Society • Alumni',
       name: 'Mr. Fasih ur Rehman',
       designation: 'Ex-President, CAUSE Society',
-      departmentLine: 'Senior Alumni • Department of Software Engineering & AI, CUST',
+      departmentLine: 'Senior Alumni • Department of Software Engineering & AI',
+      universityLine: 'Capital University of Science & Technology (CUST)',
       portraitSrc: '/media/senior-fasih-ur-rehman.jpg',
       portraitAlt: 'Mr. Fasih ur Rehman — Ex-President, CAUSE Society',
       messageParagraphs: [
@@ -769,7 +773,8 @@ export const LEADERSHIP_CONTENT = {
       roleLabel: 'Senior Alumni Leader',
       name: 'Hafiz Mubeen',
       designation: 'Senior Alumni Leader',
-      departmentLine: 'Alumni Community • Department of Software Engineering & AI, CUST',
+      departmentLine: 'Alumni Community • Department of Software Engineering & AI',
+      universityLine: 'Capital University of Science & Technology (CUST)',
       portraitSrc: '/media/senior-hafiz-mubeen.jpg',
       portraitAlt: 'Hafiz Mubeen — Senior Alumni Leader, CUST',
       messageParagraphs: [
@@ -784,7 +789,8 @@ export const LEADERSHIP_CONTENT = {
       roleLabel: 'Senior Leader • AI Program',
       name: 'Muneeb',
       designation: 'Senior — Artificial Intelligence Program',
-      departmentLine: 'Pioneer Batch • Department of Software Engineering & AI, CUST',
+      departmentLine: 'Pioneer Batch • Department of Software Engineering & AI',
+      universityLine: 'Capital University of Science & Technology (CUST)',
       portraitSrc: '/media/senior-muneeb.jpg',
       portraitAlt: 'Muneeb — Senior Leader, Artificial Intelligence Program, CUST',
       messageParagraphs: [

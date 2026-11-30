@@ -212,71 +212,114 @@ export function LeadershipMessages() {
         </div>
 
         {/* ====================================================================
-            1. HOD — ARCHED PORTRAIT LEFT + PARCHMENT INVITATION LETTER RIGHT
+            1. HOD — SOVEREIGN ROYAL INDIGO & GOLD SHOWCASE (DOMINANT TOP HONOR)
             ==================================================================== */}
-        <article className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
-            <div ref={hodPortraitScrollRef} className="will-change-transform">
-              <CursorTiltWrapper shiftRange={7} tiltRange={5}>
-                <motion.div
-                  initial={
-                    prefersReducedMotion
-                      ? false
-                      : {
-                          opacity: 0,
-                          y: 26,
-                          clipPath: 'inset(16% 0% 0% 0% round 999px 999px 1rem 1rem)',
-                        }
-                  }
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                    clipPath: 'inset(0% 0% 0% 0% round 999px 999px 1rem 1rem)',
-                  }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.95, ease: SILK_EASE }}
-                  className="relative mx-auto max-w-[380px]"
-                >
-                  <div
-                    aria-hidden="true"
-                    className="arch-card-top absolute -inset-3 border border-[#9a742b]/35 pointer-events-none"
-                  />
-                  <div className="arch-card-top h-[420px] sm:h-[460px] w-full overflow-hidden border border-[#9a742b]/55 shadow-[0_24px_56px_rgba(23,18,38,0.3)]">
-                    <PortraitFrame
-                      src={hod.portraitSrc}
-                      alt={hod.portraitAlt}
-                      roleTitle={hod.designation}
-                      shape="arch"
-                      tone="dark"
-                    />
-                  </div>
-                </motion.div>
-              </CursorTiltWrapper>
-            </div>
-          </div>
+        <CursorTiltWrapper shiftRange={4} tiltRange={1.6}>
+          <motion.article
+            initial={
+              prefersReducedMotion
+                ? false
+                : { opacity: 0, y: 32, scale: 0.985 }
+            }
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.18 }}
+            transition={{ duration: 0.9, ease: EDITORIAL_EASE }}
+            className="relative overflow-hidden rounded-[2rem] border-2 border-[#e6b84c]/60 bg-gradient-to-br from-[#090516] via-[#140b2c] to-[#230b38] p-6 sm:p-10 lg:p-12 text-[#f8f4ec] shadow-[0_34px_90px_rgba(11,7,26,0.44)]"
+          >
+            {/* Royal Indigo Textures, Ambient Halo & Double Gold Filigree Frame */}
+            <div
+              aria-hidden="true"
+              className="bg-royal-pattern pointer-events-none absolute inset-0 opacity-55"
+            />
+            <div
+              aria-hidden="true"
+              className="bg-paper-patina-dark pointer-events-none absolute inset-0"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#e6b84c]/14 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#5a1752]/35 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-3 sm:inset-4 rounded-[1.5rem] border border-[#e6b84c]/28"
+            />
 
-          <div className="lg:col-span-7">
-            <CursorTiltWrapper shiftRange={4} tiltRange={2}>
-              <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 26 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
-                className="rounded-3xl border border-[#9a742b]/30 bg-[#faf2e3]/45 p-6 sm:p-8 shadow-[0_18px_45px_-16px_rgba(23,18,38,0.14)] backdrop-blur-sm"
-              >
-                <span className="text-[10.5px] font-semibold tracking-[0.24em] text-[#8a6421] uppercase">
-                  {hod.roleLabel}
+            <div className="relative z-10">
+              {/* Sovereign Top Ribbon */}
+              <div className="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-[#e6b84c]/25 pb-4">
+                <div className="inline-flex items-center gap-2.5">
+                  <CauseLogo variant="mark" tone="gold-ivory" className="h-5 w-5" />
+                  <span className="text-[11px] font-semibold tracking-[0.26em] text-[#f7d97e] uppercase">
+                    {hod.roleLabel}
+                  </span>
+                </div>
+                <span className="inline-flex items-center rounded-full border border-[#e6b84c]/45 bg-[#1a1033]/85 px-3.5 py-1 text-[10px] font-semibold tracking-[0.2em] text-[#f7d97e] uppercase">
+                  Official HOD Address • CUST
                 </span>
+              </div>
 
-                <div className="mt-4 flex items-start gap-4">
+              <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+                {/* Left Mughal Arch Portrait with Double Gold Filigree */}
+                <div className="lg:col-span-5">
+                  <div ref={hodPortraitScrollRef} className="will-change-transform">
+                    <CursorTiltWrapper shiftRange={6} tiltRange={4.5}>
+                      <motion.div
+                        initial={
+                          prefersReducedMotion
+                            ? false
+                            : {
+                                opacity: 0,
+                                y: 24,
+                                clipPath:
+                                  'inset(14% 0% 0% 0% round 999px 999px 1rem 1rem)',
+                              }
+                        }
+                        whileInView={{
+                          opacity: 1,
+                          y: 0,
+                          clipPath:
+                            'inset(0% 0% 0% 0% round 999px 999px 1rem 1rem)',
+                        }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{ duration: 0.95, ease: SILK_EASE }}
+                        className="relative mx-auto max-w-[360px]"
+                      >
+                        <div
+                          aria-hidden="true"
+                          className="arch-card-top pointer-events-none absolute -inset-3 border border-[#e6b84c]/40"
+                        />
+                        <div className="arch-card-top relative h-[400px] sm:h-[440px] w-full overflow-hidden border-2 border-[#e6b84c]/75 shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+                          <PortraitFrame
+                            src={hod.portraitSrc}
+                            alt={hod.portraitAlt}
+                            roleTitle={hod.designation}
+                            shape="arch"
+                            tone="dark"
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#090516]/80 via-[#090516]/25 to-transparent"
+                          />
+                        </div>
+                      </motion.div>
+                    </CursorTiltWrapper>
+                  </div>
+                </div>
+
+                {/* Right Editorial Sovereign Address */}
+                <div className="lg:col-span-7 lg:border-l lg:border-[#e6b84c]/22 lg:pl-10">
                   <motion.div
-                    initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.7 }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.75 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true, amount: 0.4 }}
                     transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
-                    className="shrink-0 pt-1 text-[#9a742b]/65"
+                    className="mb-4 inline-flex items-center gap-3 text-[#e6b84c]"
                   >
-                    <Quote className="h-9 w-9 sm:h-11 sm:w-11" strokeWidth={1.3} />
+                    <Quote className="h-10 w-10 sm:h-11 sm:w-11" strokeWidth={1.3} />
                   </motion.div>
 
                   <div className="space-y-4">
@@ -291,73 +334,74 @@ export function LeadershipMessages() {
                           delay: 0.12 + i * 0.1,
                           ease: EDITORIAL_EASE,
                         }}
-                        className="font-serif-display text-lg sm:text-xl leading-[1.7] text-[#2b1f13]"
+                        className="font-serif-display text-lg sm:text-[22px] leading-[1.72] text-[#f5efe3]"
                       >
                         {para}
                       </motion.p>
                     ))}
                   </div>
-                </div>
 
-                {/* Name, Designation & Animated Signature */}
-                <div className="mt-8 border-t border-[#4a3219]/20 pt-5 flex flex-wrap items-end justify-between gap-4">
-                  <div>
-                    <h3 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#1c140d]">
-                      {hod.name}
-                    </h3>
-                    <p className="mt-0.5 text-xs font-semibold tracking-[0.16em] text-[#5a1752] uppercase">
-                      {hod.designation}
-                    </p>
-                    <p className="mt-1 text-xs text-[#5e4830]">{hod.departmentLine}</p>
+                  {/* Sovereign Identity Block — CUST cleanly on next line */}
+                  <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-[#e6b84c]/25 pt-5">
+                    <div>
+                      <h3 className="font-serif-display text-3xl sm:text-[34px] font-semibold leading-tight text-[#fdf9f0]">
+                        {hod.name}
+                      </h3>
+                      <p className="mt-1 text-xs font-semibold tracking-[0.18em] text-[#f7d97e] uppercase">
+                        {hod.designation}
+                      </p>
+                      <p className="mt-1.5 text-xs font-medium text-[#e0d8ea]">
+                        {hod.departmentLine}
+                      </p>
+                      <p className="mt-0.5 text-xs font-semibold tracking-[0.04em] text-[#f7d97e]/90">
+                        {hod.universityLine}
+                      </p>
+                    </div>
+
+                    <motion.span
+                      initial={
+                        prefersReducedMotion
+                          ? false
+                          : { clipPath: 'inset(0% 100% 0% 0%)' }
+                      }
+                      whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+                      viewport={{ once: true, amount: 0.5 }}
+                      transition={{ duration: 0.9, delay: 0.25, ease: SILK_EASE }}
+                      className="font-script-accent text-gold-gradient text-3xl sm:text-4xl"
+                    >
+                      {hod.signatureText}
+                    </motion.span>
                   </div>
-
-                  <motion.span
-                    initial={
-                      prefersReducedMotion
-                        ? false
-                        : { clipPath: 'inset(0% 100% 0% 0%)' }
-                    }
-                    whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-                    viewport={{ once: true, amount: 0.5 }}
-                    transition={{ duration: 0.9, delay: 0.25, ease: SILK_EASE }}
-                    className="font-script-accent text-3xl sm:text-4xl text-[#8a6421]"
-                  >
-                    {hod.signatureText}
-                  </motion.span>
                 </div>
-              </motion.div>
-            </CursorTiltWrapper>
-          </div>
-        </article>
+              </div>
+            </div>
+          </motion.article>
+        </CursorTiltWrapper>
 
         {/* ====================================================================
-            2. PATRON — DARK ROYAL INDIGO STATIONERY LEFT + TILTED PORTRAIT RIGHT
+            2. PATRON — WARM PARCHMENT & PLUM FILIGREE LEFT + FRAMED PORTRAIT RIGHT
             ==================================================================== */}
         <article className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="order-2 lg:order-1 lg:col-span-7">
             <CursorTiltWrapper shiftRange={5} tiltRange={2.5}>
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 28, scale: 0.98 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 28, scale: 0.985 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
-                className="relative overflow-hidden rounded-3xl border border-[#e6b84c]/45 bg-gradient-to-br from-[#0b071a] via-[#150c2e] to-[#280e3b] p-7 sm:p-10 text-[#f8f4ec] shadow-[0_28px_70px_rgba(23,18,38,0.45)]"
+                className="bg-parchment-card relative overflow-hidden rounded-[1.75rem] border border-[#9a742b]/55 p-7 sm:p-10 text-[#1c140d] shadow-[0_24px_60px_rgba(38,24,12,0.14)]"
               >
                 <div
                   aria-hidden="true"
-                  className="bg-royal-pattern pointer-events-none absolute inset-0 opacity-50"
-                />
-                <div
-                  aria-hidden="true"
-                  className="bg-paper-patina-dark pointer-events-none absolute inset-0"
+                  className="pointer-events-none absolute inset-3 rounded-[1.25rem] border border-[#9a742b]/24"
                 />
 
                 <div className="relative z-10">
-                  <div className="flex items-center justify-between gap-2 border-b border-[#e6b84c]/20 pb-4">
-                    <span className="text-[10.5px] font-semibold tracking-[0.24em] text-[#f7d97e] uppercase">
+                  <div className="flex items-center justify-between gap-2 border-b border-[#4a3219]/18 pb-4">
+                    <span className="text-[10.5px] font-semibold tracking-[0.24em] text-[#7a5422] uppercase">
                       {patron.roleLabel}
                     </span>
-                    <Quote className="h-7 w-7 text-[#e6b84c]/70" strokeWidth={1.3} />
+                    <Quote className="h-7 w-7 text-[#9a742b]/65" strokeWidth={1.3} />
                   </div>
 
                   <div className="mt-6 space-y-4">
@@ -372,23 +416,26 @@ export function LeadershipMessages() {
                           delay: 0.12 + i * 0.1,
                           ease: EDITORIAL_EASE,
                         }}
-                        className="font-serif-display text-lg sm:text-xl leading-[1.72] text-[#eae4f2]"
+                        className="font-serif-display text-lg sm:text-xl leading-[1.72] text-[#2b1f13]"
                       >
                         {para}
                       </motion.p>
                     ))}
                   </div>
 
-                  <div className="mt-8 border-t border-[#e6b84c]/22 pt-5 flex flex-wrap items-end justify-between gap-4">
+                  <div className="mt-8 border-t border-[#4a3219]/18 pt-5 flex flex-wrap items-end justify-between gap-4">
                     <div>
-                      <h3 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#f8f4ec]">
+                      <h3 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#1c140d]">
                         {patron.name}
                       </h3>
-                      <p className="mt-0.5 text-xs font-semibold tracking-[0.16em] text-[#f7d97e] uppercase">
+                      <p className="mt-0.5 text-xs font-semibold tracking-[0.16em] text-[#5a1752] uppercase">
                         {patron.designation}
                       </p>
-                      <p className="mt-1 text-xs text-[#c7bfd4]">
+                      <p className="mt-1 text-xs text-[#5e4830]">
                         {patron.departmentLine}
+                      </p>
+                      <p className="mt-0.5 text-xs font-medium text-[#7a5422]">
+                        {patron.universityLine}
                       </p>
                     </div>
 
@@ -401,7 +448,7 @@ export function LeadershipMessages() {
                       whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
                       viewport={{ once: true, amount: 0.5 }}
                       transition={{ duration: 0.9, delay: 0.25, ease: SILK_EASE }}
-                      className="font-script-accent text-gold-gradient text-3xl sm:text-4xl"
+                      className="font-script-accent text-3xl sm:text-4xl text-[#5a1752]"
                     >
                       {patron.signatureText}
                     </motion.span>
@@ -419,14 +466,14 @@ export function LeadershipMessages() {
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.85, ease: SILK_EASE }}
-                  className="bg-parchment-card relative mx-auto max-w-[360px] rounded-xl border border-[#9a742b]/65 p-3 shadow-[0_26px_60px_rgba(23,18,38,0.36)]"
+                  className="bg-parchment-card relative mx-auto max-w-[360px] rounded-2xl border border-[#9a742b]/65 p-3 shadow-[0_24px_56px_rgba(38,24,12,0.22)]"
                 >
                   {/* Wax Seal / Brass Pin */}
                   <span
                     aria-hidden="true"
                     className="absolute -top-3 left-1/2 -translate-x-1/2 z-20 h-6 w-6 rounded-full border border-[#f7d97e] bg-gradient-to-br from-[#e6b84c] to-[#7a5422] shadow-md"
                   />
-                  <div className="h-[360px] sm:h-[400px] overflow-hidden rounded-lg border border-[#4a3219]/25">
+                  <div className="h-[360px] sm:h-[400px] overflow-hidden rounded-xl border border-[#4a3219]/25">
                     <PortraitFrame
                       src={patron.portraitSrc}
                       alt={patron.portraitAlt}
@@ -496,6 +543,9 @@ export function LeadershipMessages() {
                 </p>
                 <p className="mt-1 text-xs text-[#5e4830]">
                   {president.departmentLine}
+                </p>
+                <p className="mt-0.5 text-xs font-medium text-[#7a5422]">
+                  {president.universityLine}
                 </p>
               </div>
 
@@ -607,13 +657,17 @@ export function LeadershipMessages() {
                     delay: idx * 0.12,
                     ease: EDITORIAL_EASE,
                   }}
-                  className="relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] border border-[#4a3219]/22 bg-[#ede3d2]/85 p-6 xl:p-7 shadow-[0_24px_60px_rgba(38,24,12,0.12)]"
+                  className="bg-parchment-card relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] border border-[#9a742b]/50 p-6 xl:p-7 shadow-[0_22px_54px_rgba(38,24,12,0.13)]"
                 >
-                  <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#e6b84c]/12 blur-2xl" />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-2.5 rounded-[1.3rem] border border-[#9a742b]/22"
+                  />
+                  <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#e6b84c]/14 blur-2xl" />
 
-                  <div>
+                  <div className="relative z-10">
                     <div className="mb-5 flex flex-col items-center text-center">
-                      <div className="mb-4 flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-full border-2 border-[#9a742b]/65 p-1.5 shadow-[0_14px_34px_rgba(23,18,38,0.18)]">
+                      <div className="mb-4 flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-full border-2 border-[#9a742b]/70 p-1.5 shadow-[0_14px_34px_rgba(23,18,38,0.18)]">
                         <div className="h-full w-full overflow-hidden rounded-full border border-[#9a742b]/35">
                           <PortraitFrame
                             src={senior.portraitSrc}
@@ -636,6 +690,9 @@ export function LeadershipMessages() {
                       </p>
                       <p className="mt-1 text-[11.5px] text-[#5e4830]">
                         {senior.departmentLine}
+                      </p>
+                      <p className="mt-0.5 text-[11px] font-medium text-[#7a5422]">
+                        {senior.universityLine}
                       </p>
                     </div>
 
@@ -667,7 +724,7 @@ export function LeadershipMessages() {
                     </div>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-[#4a3219]/18 pt-4">
+                  <div className="relative z-10 mt-6 flex items-center justify-between border-t border-[#4a3219]/18 pt-4">
                     <div className="flex items-center gap-2 text-[9.5px] font-semibold tracking-[0.2em] text-[#7a5422] uppercase">
                       <CauseLogo variant="mark" tone="dark" className="h-4 w-4" />
                       <span>Senior Note</span>
