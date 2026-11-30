@@ -71,11 +71,11 @@ The site alternates cleanly between **Dark Royal Indigo** (`#0b071a`) and tactil
 4. **Major Attractions (`AttractionsSpotlight`)** — Dedicated spotlight for **Qawali Evening** alongside the **Gorilla Special Attraction** mascot showcase with an expandable teaser note.
 5. **Activities & Surprises (`ActivitiesAndSurprises`)** — Interactive 7-category activity explorer and 3 wax-sealed mystery teaser reveals.
 6. **Venue & Directions (`AviorVenue`)** — Interactive 4-view **AVIOR Marquee** showcase + 3 animated side thumbnails, verified venue logistics, and embedded Google Map (`VenueLocationMap`).
-7. **Leadership Messages (`LeadershipMessages`)** — Dedicated Leadership & Alumni Voices compositions honoring CUST & CAUSE leadership:
+7. **Leadership Messages (`LeadershipMessages`)** — Dedicated Leadership & Senior Voices compositions honoring CUST & CAUSE leadership:
    - **Dr. Nadeem Anjum** — Head of Department (Software Engineering)
    - **Syed Awais Haider** — Patron, CAUSE Society
    - **Muhammad Sultan** — President, CAUSE Society
-   - **Mr. Fasih ur Rehman** & **Hafiz Mubeen** — Alumni Leaders Messages
+   - **Mr. Fasih ur Rehman**, **Hafiz Mubeen**, & **Muneeb** — Messages From Our Seniors
 8. **Memories Archive (`MemoriesArchive`)** — Editorial photo & video lightbox mosaic (`MemoriesLightbox`) supporting both photographs and video clips with keyboard/touch navigation.
 9. **Event Timeline (`EventTimeline`)** — Interactive numbered evening flow from 11:00 AM guest arrival through Games, Gorilla Special Attraction, Qawali Evening, Dinner, and Closing Celebrations.
 10. **Essential Info (`FaqSection`)** — Authoritative `"GOOD TO KNOW"` accordion covering timings, fees, discounts, refund policy, dress code, parking, and direct contact/registration actions.

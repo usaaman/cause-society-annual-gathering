@@ -26,11 +26,7 @@ export function PortraitFrame({
         src={src}
         alt={alt}
         loading="lazy"
-        className={`h-full w-full object-cover ${
-          shape === 'medallion'
-            ? 'object-center scale-[1.12]'
-            : 'object-top'
-        }`}
+        className="h-full w-full object-cover object-top"
       />
     );
   }

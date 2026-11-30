@@ -552,7 +552,7 @@ export function LeadershipMessages() {
         </CursorTiltWrapper>
 
         {/* ====================================================================
-            4. ALUMNI LEADERS MESSAGES — HALF-HALF BALANCED ROW
+            4. MESSAGES FROM OUR SENIORS — 3-CARD BALANCED ROW
             ==================================================================== */}
         <div className="pt-4 sm:pt-6">
           <div className="mb-10 flex flex-col gap-3 border-t border-b border-[#4a3219]/20 py-7 sm:flex-row sm:items-end sm:justify-between">
@@ -582,14 +582,14 @@ export function LeadershipMessages() {
             </div>
 
             <p className="font-serif-display italic text-base sm:text-lg text-[#5a1752]">
-              Reflections from CAUSE &amp; CUST alumni who paved the way.
+              Reflections from CAUSE alumni &amp; AI program seniors who paved the way.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-stretch">
-            {LEADERSHIP_CONTENT.alumniProfiles.map((alumni, idx) => (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7 lg:items-stretch">
+            {LEADERSHIP_CONTENT.alumniProfiles.map((senior, idx) => (
               <CursorTiltWrapper
-                key={alumni.id}
+                key={senior.id}
                 shiftRange={5}
                 tiltRange={3.5}
                 className="h-full"
@@ -607,45 +607,45 @@ export function LeadershipMessages() {
                     delay: idx * 0.12,
                     ease: EDITORIAL_EASE,
                   }}
-                  className="relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] border border-[#4a3219]/22 bg-[#ede3d2]/85 p-6 sm:p-8 lg:p-9 shadow-[0_24px_60px_rgba(38,24,12,0.12)]"
+                  className="relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] border border-[#4a3219]/22 bg-[#ede3d2]/85 p-6 xl:p-7 shadow-[0_24px_60px_rgba(38,24,12,0.12)]"
                 >
                   <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#e6b84c]/12 blur-2xl" />
 
                   <div>
-                    <div className="mb-6 flex flex-col gap-5 sm:flex-row sm:items-center">
-                      <div className="w-28 sm:w-32 shrink-0">
-                        <PortraitFrame
-                          src={alumni.portraitSrc}
-                          alt={alumni.portraitAlt}
-                          roleTitle={alumni.roleLabel}
-                          shape="medallion"
-                          tone="dark"
-                        />
+                    <div className="mb-5 flex flex-col items-center text-center">
+                      <div className="mb-4 flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-full border-2 border-[#9a742b]/65 p-1.5 shadow-[0_14px_34px_rgba(23,18,38,0.18)]">
+                        <div className="h-full w-full overflow-hidden rounded-full border border-[#9a742b]/35">
+                          <PortraitFrame
+                            src={senior.portraitSrc}
+                            alt={senior.portraitAlt}
+                            roleTitle={senior.roleLabel}
+                            shape="medallion"
+                            tone="dark"
+                          />
+                        </div>
                       </div>
 
-                      <div className="min-w-0">
-                        <span className="text-[10.5px] font-semibold tracking-[0.22em] text-[#7a5422] uppercase">
-                          {alumni.roleLabel}
-                        </span>
-                        <h4 className="font-serif-display mt-1 text-2xl sm:text-[26px] font-semibold text-[#1c140d]">
-                          {alumni.name}
-                        </h4>
-                        <p className="mt-0.5 text-[11px] font-semibold tracking-[0.15em] text-[#5a1752] uppercase">
-                          {alumni.designation}
-                        </p>
-                        <p className="mt-1 text-xs text-[#5e4830]">
-                          {alumni.departmentLine}
-                        </p>
-                      </div>
+                      <span className="text-[10px] font-semibold tracking-[0.22em] text-[#7a5422] uppercase">
+                        {senior.roleLabel}
+                      </span>
+                      <h4 className="font-serif-display mt-1 text-2xl font-semibold text-[#1c140d]">
+                        {senior.name}
+                      </h4>
+                      <p className="mt-0.5 text-[10.5px] font-semibold tracking-[0.14em] text-[#5a1752] uppercase">
+                        {senior.designation}
+                      </p>
+                      <p className="mt-1 text-[11.5px] text-[#5e4830]">
+                        {senior.departmentLine}
+                      </p>
                     </div>
 
                     <div className="border-t border-[#4a3219]/15 pt-5">
                       <Quote
-                        className="mb-3 h-7 w-7 text-[#9a742b]/65"
+                        className="mb-2.5 h-6 w-6 text-[#9a742b]/65"
                         strokeWidth={1.3}
                       />
-                      <div className="space-y-3.5">
-                        {alumni.messageParagraphs.map((para, pIdx) => (
+                      <div className="space-y-3">
+                        {senior.messageParagraphs.map((para, pIdx) => (
                           <motion.p
                             key={pIdx}
                             initial={
@@ -658,7 +658,7 @@ export function LeadershipMessages() {
                               delay: 0.1 + pIdx * 0.08,
                               ease: EDITORIAL_EASE,
                             }}
-                            className="font-serif-display text-[17px] sm:text-lg leading-[1.68] text-[#2b1f13]"
+                            className="font-serif-display text-[15.5px] sm:text-base leading-[1.68] text-[#2b1f13]"
                           >
                             {para}
                           </motion.p>
@@ -667,10 +667,10 @@ export function LeadershipMessages() {
                     </div>
                   </div>
 
-                  <div className="mt-7 flex items-center justify-between border-t border-[#4a3219]/18 pt-4">
-                    <div className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.2em] text-[#7a5422] uppercase">
+                  <div className="mt-6 flex items-center justify-between border-t border-[#4a3219]/18 pt-4">
+                    <div className="flex items-center gap-2 text-[9.5px] font-semibold tracking-[0.2em] text-[#7a5422] uppercase">
                       <CauseLogo variant="mark" tone="dark" className="h-4 w-4" />
-                      <span>Alumni Leadership Note</span>
+                      <span>Senior Note</span>
                     </div>
                     <motion.span
                       initial={
@@ -681,9 +681,9 @@ export function LeadershipMessages() {
                       whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
                       viewport={{ once: true, amount: 0.5 }}
                       transition={{ duration: 0.9, delay: 0.22, ease: SILK_EASE }}
-                      className="font-script-accent text-3xl text-[#5a1752]"
+                      className="font-script-accent text-[26px] sm:text-3xl text-[#5a1752]"
                     >
-                      {alumni.signatureText}
+                      {senior.signatureText}
                     </motion.span>
                   </div>
                 </motion.article>
