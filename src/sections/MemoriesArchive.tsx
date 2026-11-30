@@ -208,9 +208,9 @@ export function MemoriesArchive() {
             src={MEMORIES_CONTENT.featuredMemory.src}
             alt={MEMORIES_CONTENT.featuredMemory.alt}
             loading="lazy"
-            className="absolute -top-[8%] h-[116%] w-full object-cover will-change-transform"
+            className="absolute -top-[8%] h-[116%] w-full object-cover object-[50%_25%] will-change-transform"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#070412] via-[#0b071a]/48 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070412] via-[#0b071a]/58 to-[#070412]/30" />
 
           <div className="absolute top-5 left-5 sm:top-7 sm:left-8">
             <span className="rounded-full border border-[#e6b84c]/55 bg-[#070412]/80 px-3.5 py-1 text-[10px] font-semibold tracking-[0.2em] text-[#f7d97e] uppercase backdrop-blur-sm">

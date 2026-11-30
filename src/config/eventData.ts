@@ -837,8 +837,8 @@ export const MEMORIES_CONTENT = {
     title: 'LAST YEAR, THROUGH OUR LENS',
     caption:
       'Signature moments of friendship, music, and heritage captured across the evening.',
-    src: '/media/hero-marquee-twilight.jpg',
-    alt: 'Featured Annual Gathering twilight marquee courtyard',
+    src: '/media/wasna-palace-last-year.jpg',
+    alt: 'Wasna Palace — venue of the 1st Cause Society Annual Gathering',
     isPlaceholder: false,
   },
   categories: [
