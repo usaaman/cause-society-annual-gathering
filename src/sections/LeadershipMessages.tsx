@@ -250,15 +250,10 @@ export function LeadershipMessages() {
 
             <div className="relative z-10">
               {/* Sovereign Top Ribbon */}
-              <div className="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-[#e6b84c]/25 pb-4">
-                <div className="inline-flex items-center gap-2.5">
-                  <CauseLogo variant="mark" tone="gold-ivory" className="h-5 w-5" />
-                  <span className="text-[11px] font-semibold tracking-[0.26em] text-[#f7d97e] uppercase">
-                    {hod.roleLabel}
-                  </span>
-                </div>
-                <span className="inline-flex items-center rounded-full border border-[#e6b84c]/45 bg-[#1a1033]/85 px-3.5 py-1 text-[10px] font-semibold tracking-[0.2em] text-[#f7d97e] uppercase">
-                  Official HOD Address • CUST
+              <div className="mb-7 flex items-center gap-2.5 border-b border-[#e6b84c]/25 pb-4">
+                <CauseLogo variant="mark" tone="gold-ivory" className="h-5 w-5" />
+                <span className="text-[11px] font-semibold tracking-[0.26em] text-[#f7d97e] uppercase">
+                  {hod.roleLabel}
                 </span>
               </div>
 
@@ -379,30 +374,90 @@ export function LeadershipMessages() {
         </CursorTiltWrapper>
 
         {/* ====================================================================
-            2. PATRON — WARM PARCHMENT & PLUM FILIGREE LEFT + FRAMED PORTRAIT RIGHT
+            2. PATRON — ELEVATED FACULTY STATIONERY LEFT + ANIMATED ARCHIVAL PORTRAIT RIGHT
             ==================================================================== */}
         <article className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="order-2 lg:order-1 lg:col-span-7">
             <CursorTiltWrapper shiftRange={5} tiltRange={2.5}>
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 28, scale: 0.985 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, x: -24, y: 20, scale: 0.985 }
+                }
+                whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
-                className="bg-parchment-card relative overflow-hidden rounded-[1.75rem] border border-[#9a742b]/55 p-7 sm:p-10 text-[#1c140d] shadow-[0_24px_60px_rgba(38,24,12,0.14)]"
+                className="bg-parchment-card group relative overflow-hidden rounded-[1.75rem] border border-[#9a742b]/65 p-7 sm:p-10 text-[#1c140d] shadow-[0_26px_64px_rgba(38,24,12,0.16)] transition-shadow duration-500 hover:shadow-[0_32px_78px_rgba(90,23,82,0.18)]"
               >
+                {/* Top Faculty Plum & Gold Crown Strip */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-3 rounded-[1.25rem] border border-[#9a742b]/24"
+                  className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#5a1752] via-[#c8973a] to-[#5a1752]"
                 />
 
+                {/* Double Gold Filigree Inset + Corner Brackets */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-3.5 rounded-[1.25rem] border border-[#9a742b]/26"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-5 top-5 h-4 w-4 border-l-2 border-t-2 border-[#9a742b]/65 rounded-tl-sm"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-5 top-5 h-4 w-4 border-r-2 border-t-2 border-[#9a742b]/65 rounded-tr-sm"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-5 left-5 h-4 w-4 border-b-2 border-l-2 border-[#9a742b]/65 rounded-bl-sm"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-5 right-5 h-4 w-4 border-b-2 border-r-2 border-[#9a742b]/65 rounded-br-sm"
+                />
+
+                {/* Subtle Soft Plum & Gold Corner Aura */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none -right-14 -top-14 absolute h-44 w-44 rounded-full bg-[#5a1752]/10 blur-2xl transition-opacity duration-500 group-hover:opacity-90"
+                />
+
+                {/* Subtle Silk Sheen Sweep on Hover */}
+                {!prefersReducedMotion && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#fff9eb]/25 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-full"
+                  />
+                )}
+
                 <div className="relative z-10">
-                  <div className="flex items-center justify-between gap-2 border-b border-[#4a3219]/18 pb-4">
-                    <span className="text-[10.5px] font-semibold tracking-[0.24em] text-[#7a5422] uppercase">
-                      {patron.roleLabel}
-                    </span>
-                    <Quote className="h-7 w-7 text-[#9a742b]/65" strokeWidth={1.3} />
+                  <div className="flex items-center justify-between gap-2 pb-4">
+                    <div className="flex items-center gap-2.5">
+                      <CauseLogo variant="mark" tone="dark" className="h-4 w-4 opacity-85" />
+                      <span className="text-[10.5px] font-semibold tracking-[0.24em] text-[#5a1752] uppercase">
+                        {patron.roleLabel}
+                      </span>
+                    </div>
+                    <motion.div
+                      initial={prefersReducedMotion ? false : { rotate: -12, opacity: 0 }}
+                      whileInView={{ rotate: 0, opacity: 1 }}
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
+                    >
+                      <Quote className="h-7 w-7 text-[#9a742b]/75" strokeWidth={1.35} />
+                    </motion.div>
                   </div>
+
+                  {/* Animated Expanding Gold-Plum Rule */}
+                  <motion.div
+                    initial={prefersReducedMotion ? false : { scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.85, ease: SILK_EASE }}
+                    className="h-[1px] w-full origin-left bg-gradient-to-r from-[#5a1752]/45 via-[#9a742b]/55 to-transparent"
+                  />
 
                   <div className="mt-6 space-y-4">
                     {patron.messageParagraphs.map((para, i) => (
@@ -413,7 +468,7 @@ export function LeadershipMessages() {
                         viewport={{ once: true, amount: 0.3 }}
                         transition={{
                           duration: 0.65,
-                          delay: 0.12 + i * 0.1,
+                          delay: 0.14 + i * 0.12,
                           ease: EDITORIAL_EASE,
                         }}
                         className="font-serif-display text-lg sm:text-xl leading-[1.72] text-[#2b1f13]"
@@ -460,31 +515,71 @@ export function LeadershipMessages() {
 
           <div className="order-1 lg:order-2 lg:col-span-5">
             <div ref={patronPortraitScrollRef} className="will-change-transform">
-              <CursorTiltWrapper shiftRange={7} tiltRange={5}>
+              <CursorTiltWrapper shiftRange={8} tiltRange={5.5}>
                 <motion.div
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 24, scale: 0.95 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  initial={
+                    prefersReducedMotion
+                      ? false
+                      : { opacity: 0, x: 24, y: 24, rotate: 2.2, scale: 0.95 }
+                  }
+                  whileInView={{ opacity: 1, x: 0, y: 0, rotate: 1.2, scale: 1 }}
+                  whileHover={
+                    prefersReducedMotion
+                      ? undefined
+                      : { rotate: 0, y: -6, scale: 1.018 }
+                  }
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.85, ease: SILK_EASE }}
-                  className="bg-parchment-card relative mx-auto max-w-[360px] rounded-2xl border border-[#9a742b]/65 p-3 shadow-[0_24px_56px_rgba(38,24,12,0.22)]"
+                  className="bg-parchment-card group relative mx-auto max-w-[365px] rounded-2xl border-2 border-[#9a742b]/70 p-3.5 shadow-[0_26px_62px_rgba(38,24,12,0.24)] transition-shadow duration-500 hover:shadow-[0_34px_76px_rgba(90,23,82,0.24)]"
                 >
-                  {/* Wax Seal / Brass Pin */}
+                  {/* Layered Back Archival Plate for Depth */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-2 -z-10 -rotate-2 rounded-2xl border border-[#9a742b]/30 bg-[#e6d5b8]/70 transition-transform duration-500 group-hover:rotate-0"
+                  />
+
+                  {/* Wax Seal / Brass Pin with Subtle Gleam */}
                   <span
                     aria-hidden="true"
-                    className="absolute -top-3 left-1/2 -translate-x-1/2 z-20 h-6 w-6 rounded-full border border-[#f7d97e] bg-gradient-to-br from-[#e6b84c] to-[#7a5422] shadow-md"
-                  />
-                  <div className="h-[360px] sm:h-[400px] overflow-hidden rounded-xl border border-[#4a3219]/25">
-                    <PortraitFrame
-                      src={patron.portraitSrc}
-                      alt={patron.portraitAlt}
-                      roleTitle={patron.designation}
-                      shape="tilted"
-                      tone="light"
-                    />
+                    className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 flex h-7 w-7 items-center justify-center rounded-full border border-[#f7d97e] bg-gradient-to-br from-[#f0c766] via-[#c8973a] to-[#6f4a19] shadow-[0_6px_14px_rgba(38,24,12,0.35)]"
+                  >
+                    <span className="h-2 w-2 rounded-full bg-[#fff3cf]/80" />
+                  </span>
+
+                  {/* Double Matted Portrait Viewport */}
+                  <div className="relative h-[360px] sm:h-[400px] overflow-hidden rounded-xl border border-[#9a742b]/45 ring-1 ring-[#4a3219]/20">
+                    <motion.div
+                      initial={
+                        prefersReducedMotion
+                          ? false
+                          : { scale: 1.07 }
+                      }
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: true, amount: 0.25 }}
+                      transition={{ duration: 1.1, ease: SILK_EASE }}
+                      className="h-full w-full"
+                    >
+                      <PortraitFrame
+                        src={patron.portraitSrc}
+                        alt={patron.portraitAlt}
+                        roleTitle={patron.designation}
+                        shape="tilted"
+                        tone="light"
+                      />
+                    </motion.div>
+
+                    {/* Gentle Glass Light Sweep on Hover */}
+                    {!prefersReducedMotion && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-tr from-transparent via-white/20 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-full"
+                      />
+                    )}
                   </div>
-                  <div className="mt-2.5 flex items-center justify-between px-1 text-[10px] font-semibold tracking-[0.18em] text-[#4a3824] uppercase">
+
+                  <div className="mt-3 flex items-center justify-between border-t border-[#9a742b]/25 px-1 pt-2 text-[10px] font-semibold tracking-[0.2em] text-[#5a1752] uppercase">
                     <span>{patron.designation}</span>
-                    <span>CUST</span>
+                    <span className="text-[#7a5422]">CUST</span>
                   </div>
                 </motion.div>
               </CursorTiltWrapper>
