@@ -78,18 +78,18 @@ export function AviorVenue() {
           </motion.p>
         </div>
 
-        {/* 1. Balanced Compact Venue Showcase: Main Photo Left + 3 Animated Side Thumbnails Right */}
+        {/* 1. Balanced Venue Showcase: Prominent Main Photo Left + 3 Sleek Side Thumbnails Right */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5 lg:items-stretch">
-          {/* LEFT (8 cols): Main AVIOR Marquee Image + Clean Description Strip Beneath */}
+          {/* LEFT (9 cols): Main AVIOR Marquee Image + Clean Description Strip Beneath */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8, ease: SILK_EASE }}
-            className="lg:col-span-8 flex flex-col overflow-hidden rounded-2xl border border-[#e6b84c]/45 bg-[#070412] shadow-[0_24px_64px_rgba(7,4,18,0.75)]"
+            className="lg:col-span-9 flex flex-col overflow-hidden rounded-2xl border border-[#e6b84c]/45 bg-[#070412] shadow-[0_24px_64px_rgba(7,4,18,0.75)]"
           >
             {/* Main Clear Image Area (No Text Clutter Covering Architecture) */}
-            <div className="relative h-[220px] sm:h-[260px] lg:h-[290px] w-full overflow-hidden">
+            <div className="relative h-[250px] sm:h-[310px] lg:h-[350px] w-full overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={activePhoto.id}
@@ -125,12 +125,12 @@ export function AviorVenue() {
               </div>
             </div>
 
-            {/* Clean Compact Editorial Copy Bar Below Main Photo */}
-            <div className="flex flex-1 flex-col justify-center border-t border-[#e6b84c]/25 bg-gradient-to-br from-[#110a26] to-[#070412] p-4 sm:p-5">
+            {/* Clean Editorial Copy Bar Below Main Photo */}
+            <div className="flex flex-1 flex-col justify-center border-t border-[#e6b84c]/25 bg-gradient-to-br from-[#110a26] to-[#070412] p-5 sm:p-6">
               <h3 className="font-serif-display text-xl sm:text-2xl font-semibold text-[#f8f4ec]">
                 {VENUE_EXPERIENCE.storyTitle}
               </h3>
-              <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-xs sm:text-[13px] leading-[1.6] text-[#dbd3e8]">
+              <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs sm:text-[13px] leading-[1.62] text-[#dbd3e8]">
                 {VENUE_EXPERIENCE.storyParagraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
@@ -138,8 +138,8 @@ export function AviorVenue() {
             </div>
           </motion.div>
 
-          {/* RIGHT (4 cols): 3 Compact Animated Clickable Venue Perspective Cards */}
-          <div className="lg:col-span-4 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3">
+          {/* RIGHT (3 cols): 3 Sleeker Animated Clickable Venue Perspective Cards */}
+          <div className="lg:col-span-3 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3">
             {sidePhotos.map(({ photo, idx }, orderIdx) => (
               <motion.button
                 key={photo.id}
@@ -161,7 +161,7 @@ export function AviorVenue() {
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                 aria-label={`View ${photo.title} in main frame`}
                 data-cursor="interactive"
-                className="group relative h-32 sm:h-36 lg:h-[136px] overflow-hidden rounded-2xl border border-[#e6b84c]/38 bg-[#070412] text-left shadow-[0_14px_36px_rgba(7,4,18,0.6)] transition-colors duration-300 hover:border-[#f7d97e] cursor-pointer"
+                className="group relative h-36 sm:h-40 lg:h-[160px] overflow-hidden rounded-2xl border border-[#e6b84c]/38 bg-[#070412] text-left shadow-[0_14px_36px_rgba(7,4,18,0.6)] transition-colors duration-300 hover:border-[#f7d97e] cursor-pointer"
               >
                 <motion.img
                   src={photo.src}
@@ -177,22 +177,22 @@ export function AviorVenue() {
                     repeat: Infinity,
                     ease: 'easeInOut',
                   }}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070412] via-[#0b071a]/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070412] via-[#0b071a]/42 to-transparent" />
 
-                <div className="absolute top-2.5 right-2.5 rounded-full border border-[#e6b84c]/45 bg-[#070412]/80 px-2.5 py-0.5 text-[8.5px] font-semibold tracking-[0.14em] text-[#f7d97e] uppercase backdrop-blur-sm opacity-90 group-hover:bg-[#4a154b] transition-colors">
+                <div className="absolute top-2.5 right-2.5 rounded-full border border-[#e6b84c]/45 bg-[#070412]/80 px-2.5 py-0.5 text-[8.5px] font-semibold tracking-[0.12em] text-[#f7d97e] uppercase backdrop-blur-sm opacity-90 group-hover:bg-[#4a154b] transition-colors">
                   Click to View
                 </div>
 
                 <div className="absolute bottom-2.5 left-3.5 right-3.5">
-                  <span className="block text-[9px] font-semibold tracking-[0.18em] text-[#e6b84c] uppercase">
+                  <span className="block text-[8.5px] font-semibold tracking-[0.18em] text-[#e6b84c] uppercase">
                     Perspective 0{idx + 1}
                   </span>
-                  <h4 className="font-serif-display mt-0.5 text-base font-semibold text-[#f8f4ec] leading-tight">
+                  <h4 className="font-serif-display mt-0.5 text-[15px] sm:text-base font-semibold text-[#f8f4ec] leading-tight">
                     {photo.title}
                   </h4>
-                  <p className="mt-0.5 text-[10.5px] text-[#dbd3e8] line-clamp-1">
+                  <p className="mt-0.5 text-[10px] text-[#dbd3e8] line-clamp-1">
                     {photo.subtitle}
                   </p>
                 </div>
