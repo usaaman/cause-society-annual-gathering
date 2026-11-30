@@ -697,17 +697,17 @@ export function LeadershipMessages() {
         </CursorTiltWrapper>
 
         {/* ====================================================================
-            4. MESSAGES FROM OUR SENIORS — 3-CARD BALANCED ROW
+            4. MESSAGES FROM OUR SENIORS — COMPACT 3-CARD BALANCED ROW
             ==================================================================== */}
-        <div className="pt-4 sm:pt-6">
-          <div className="mb-10 flex flex-col gap-3 border-t border-b border-[#4a3219]/20 py-7 sm:flex-row sm:items-end sm:justify-between">
+        <div className="pt-2 sm:pt-4">
+          <div className="mb-7 flex flex-col gap-2.5 border-t border-b border-[#4a3219]/20 py-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, x: -12 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
-                className="mb-2.5 inline-flex items-center gap-3"
+                className="mb-1.5 inline-flex items-center gap-3"
               >
                 <span className="h-[1px] w-8 bg-[#8a6421]" />
                 <span className="text-[11px] font-semibold tracking-[0.26em] text-[#7a5422] uppercase">
@@ -720,49 +720,49 @@ export function LeadershipMessages() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.35 }}
                 transition={{ duration: 0.75, ease: EDITORIAL_EASE }}
-                className="font-serif-display text-3xl sm:text-4xl font-semibold tracking-[0.02em] text-[#1c140d]"
+                className="font-serif-display text-2xl sm:text-3xl font-semibold tracking-[0.02em] text-[#1c140d]"
               >
                 {LEADERSHIP_CONTENT.alumniHeadline}
               </motion.h3>
             </div>
 
-            <p className="font-serif-display italic text-base sm:text-lg text-[#5a1752]">
+            <p className="font-serif-display italic text-sm sm:text-base text-[#5a1752]">
               Reflections from CAUSE alumni &amp; AI program seniors who paved the way.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7 lg:items-stretch">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-5 lg:items-stretch">
             {LEADERSHIP_CONTENT.alumniProfiles.map((senior, idx) => (
               <CursorTiltWrapper
                 key={senior.id}
-                shiftRange={5}
-                tiltRange={3.5}
+                shiftRange={4}
+                tiltRange={3}
                 className="h-full"
               >
                 <motion.article
                   initial={
                     prefersReducedMotion
                       ? false
-                      : { opacity: 0, y: 28, scale: 0.985 }
+                      : { opacity: 0, y: 20, scale: 0.985 }
                   }
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{
-                    duration: 0.8,
-                    delay: idx * 0.12,
+                    duration: 0.7,
+                    delay: idx * 0.1,
                     ease: EDITORIAL_EASE,
                   }}
-                  className="bg-parchment-card relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] border border-[#9a742b]/50 p-6 xl:p-7 shadow-[0_22px_54px_rgba(38,24,12,0.13)]"
+                  className="bg-parchment-card relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#9a742b]/55 p-4 sm:p-5 shadow-[0_16px_40px_rgba(38,24,12,0.12)]"
                 >
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-2.5 rounded-[1.3rem] border border-[#9a742b]/22"
+                    className="pointer-events-none absolute inset-2 rounded-[0.95rem] border border-[#9a742b]/20"
                   />
-                  <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#e6b84c]/14 blur-2xl" />
 
                   <div className="relative z-10">
-                    <div className="mb-5 flex flex-col items-center text-center">
-                      <div className="mb-4 flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-full border-2 border-[#9a742b]/70 p-1.5 shadow-[0_14px_34px_rgba(23,18,38,0.18)]">
+                    {/* Compact Horizontal Header: Medallion + Identity */}
+                    <div className="mb-3 flex items-center gap-3.5 text-left">
+                      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-[#9a742b]/70 p-1 shadow-[0_8px_20px_rgba(23,18,38,0.16)]">
                         <div className="h-full w-full overflow-hidden rounded-full border border-[#9a742b]/35">
                           <PortraitFrame
                             src={senior.portraitSrc}
@@ -774,43 +774,38 @@ export function LeadershipMessages() {
                         </div>
                       </div>
 
-                      <span className="text-[10px] font-semibold tracking-[0.22em] text-[#7a5422] uppercase">
-                        {senior.roleLabel}
-                      </span>
-                      <h4 className="font-serif-display mt-1 text-2xl font-semibold text-[#1c140d]">
-                        {senior.name}
-                      </h4>
-                      <p className="mt-0.5 text-[10.5px] font-semibold tracking-[0.14em] text-[#5a1752] uppercase">
-                        {senior.designation}
-                      </p>
-                      <p className="mt-1 text-[11.5px] text-[#5e4830]">
-                        {senior.departmentLine}
-                      </p>
-                      <p className="mt-0.5 text-[11px] font-medium text-[#7a5422]">
-                        {senior.universityLine}
-                      </p>
+                      <div className="min-w-0">
+                        <h4 className="font-serif-display text-lg sm:text-[19px] font-semibold leading-tight text-[#1c140d]">
+                          {senior.name}
+                        </h4>
+                        <p className="mt-0.5 text-[10px] font-semibold tracking-[0.13em] text-[#5a1752] uppercase">
+                          {senior.designation}
+                        </p>
+                        <p className="mt-0.5 text-[10.5px] leading-snug text-[#5e4830]">
+                          {senior.departmentLine}
+                        </p>
+                        <p className="text-[10px] font-medium leading-snug text-[#7a5422]">
+                          {senior.universityLine}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="border-t border-[#4a3219]/15 pt-5">
-                      <Quote
-                        className="mb-2.5 h-6 w-6 text-[#9a742b]/65"
-                        strokeWidth={1.3}
-                      />
-                      <div className="space-y-3">
+                    <div className="border-t border-[#4a3219]/15 pt-2.5">
+                      <div className="space-y-1.5">
                         {senior.messageParagraphs.map((para, pIdx) => (
                           <motion.p
                             key={pIdx}
                             initial={
-                              prefersReducedMotion ? false : { opacity: 0, y: 10 }
+                              prefersReducedMotion ? false : { opacity: 0, y: 8 }
                             }
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 0.25 }}
                             transition={{
-                              duration: 0.6,
-                              delay: 0.1 + pIdx * 0.08,
+                              duration: 0.55,
+                              delay: 0.08 + pIdx * 0.06,
                               ease: EDITORIAL_EASE,
                             }}
-                            className="font-serif-display text-[15.5px] sm:text-base leading-[1.68] text-[#2b1f13]"
+                            className="font-serif-display text-[13.5px] sm:text-[14px] leading-[1.52] text-[#2b1f13]"
                           >
                             {para}
                           </motion.p>
@@ -819,9 +814,9 @@ export function LeadershipMessages() {
                     </div>
                   </div>
 
-                  <div className="relative z-10 mt-6 flex items-center justify-between border-t border-[#4a3219]/18 pt-4">
-                    <div className="flex items-center gap-2 text-[9.5px] font-semibold tracking-[0.2em] text-[#7a5422] uppercase">
-                      <CauseLogo variant="mark" tone="dark" className="h-4 w-4" />
+                  <div className="relative z-10 mt-3 flex items-center justify-between border-t border-[#4a3219]/15 pt-2.5">
+                    <div className="flex items-center gap-1.5 text-[9px] font-semibold tracking-[0.18em] text-[#7a5422] uppercase">
+                      <CauseLogo variant="mark" tone="dark" className="h-3.5 w-3.5" />
                       <span>Senior Note</span>
                     </div>
                     <motion.span
@@ -832,8 +827,8 @@ export function LeadershipMessages() {
                       }
                       whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
                       viewport={{ once: true, amount: 0.5 }}
-                      transition={{ duration: 0.9, delay: 0.22, ease: SILK_EASE }}
-                      className="font-script-accent text-[26px] sm:text-3xl text-[#5a1752]"
+                      transition={{ duration: 0.85, delay: 0.18, ease: SILK_EASE }}
+                      className="font-script-accent text-2xl text-[#5a1752]"
                     >
                       {senior.signatureText}
                     </motion.span>
