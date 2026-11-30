@@ -15,6 +15,7 @@ import {
 import {
   ALUMNI_PAGE_CONTENT,
   EVENT_DATA,
+  REGISTRATION_EXPERIENCE,
 } from '../../config/eventData';
 import { EDITORIAL_EASE, SILK_EASE } from '../../motion/variants';
 import { useSmoothScroll } from '../../motion/SmoothScrollProvider';
@@ -233,6 +234,14 @@ export function AlumniPage({ onClose }: AlumniPageProps) {
                 <span className="font-serif-display mt-1 block text-3xl sm:text-4xl font-semibold text-[#f7d97e]">
                   PKR {ALUMNI_PAGE_CONTENT.ticketPrice.toLocaleString('en-US')}
                 </span>
+                <div className="mt-1 flex flex-wrap items-center gap-2 sm:justify-end">
+                  <span className="font-serif-display text-base text-[#9d94ad] line-through decoration-[#e6b84c]/80 decoration-2">
+                    PKR {(REGISTRATION_EXPERIENCE.pricing.originalPrice ?? 3800).toLocaleString('en-US')}
+                  </span>
+                  <span className="inline-flex items-center rounded-full border border-[#e6b84c]/40 bg-[#190e35] px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[#f7d97e] uppercase">
+                    Save PKR {((REGISTRATION_EXPERIENCE.pricing.originalPrice ?? 3800) - ALUMNI_PAGE_CONTENT.ticketPrice).toLocaleString('en-US')}
+                  </span>
+                </div>
               </div>
             </div>
 
