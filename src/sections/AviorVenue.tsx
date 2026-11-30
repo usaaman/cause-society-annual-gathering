@@ -107,7 +107,7 @@ export function AviorVenue() {
                       : { opacity: 0, scale: 0.98 }
                   }
                   transition={{ duration: 0.45, ease: SILK_EASE }}
-                  className={`h-full w-full object-cover ${activePhoto.focalClass ?? 'object-center'}`}
+                  className="h-full w-full object-cover object-center"
                 />
               </AnimatePresence>
 
@@ -177,7 +177,7 @@ export function AviorVenue() {
                     repeat: Infinity,
                     ease: 'easeInOut',
                   }}
-                  className={`h-full w-full object-cover ${photo.focalClass ?? 'object-center'} transition-transform duration-700 group-hover:scale-110`}
+                  className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#070412] via-[#0b071a]/42 to-transparent" />
 
