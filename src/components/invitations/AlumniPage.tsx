@@ -236,7 +236,7 @@ export function AlumniPage({ onClose }: AlumniPageProps) {
               </div>
             </div>
 
-            {/* Official Payment Methods from Tally */}
+            {/* Official Payment Methods */}
             <div className="mt-7">
               <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#f7d97e] uppercase">
                 <Landmark className="h-4 w-4" />
@@ -288,10 +288,20 @@ export function AlumniPage({ onClose }: AlumniPageProps) {
                 })}
               </div>
 
-              <p className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#e6b84c]/25 bg-[#070412]/55 p-3.5 text-xs text-[#dbd3e8]">
-                <Upload className="mt-0.5 h-4 w-4 shrink-0 text-[#f7d97e]" />
-                <span>{EVENT_DATA.payment.screenshotRequirement}</span>
-              </p>
+              <div className="mt-4 flex flex-col gap-3 rounded-xl border border-[#e6b84c]/25 bg-[#070412]/55 p-3.5 text-xs text-[#dbd3e8] sm:flex-row sm:items-center sm:justify-between">
+                <p className="flex items-start sm:items-center gap-2.5">
+                  <Upload className="mt-0.5 sm:mt-0 h-4 w-4 shrink-0 text-[#f7d97e]" />
+                  <span>{EVENT_DATA.payment.screenshotRequirement}</span>
+                </p>
+                <a
+                  href={EVENT_DATA.registration.googleFormUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center justify-center rounded-full border border-[#f7d97e]/60 bg-[#4a154b] px-4 py-1.5 text-[11px] font-semibold tracking-[0.08em] text-[#f8f4ec] uppercase transition-colors hover:bg-[#5d1a5e]"
+                >
+                  Upload Here →
+                </a>
+              </div>
             </div>
 
             <div className="mt-8 border-t border-[#e6b84c]/20 pt-6 text-center sm:text-left">

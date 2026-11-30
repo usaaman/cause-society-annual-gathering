@@ -27,14 +27,12 @@ export function Navbar({ onOpenPosterModal }: NavbarProps) {
     const sectionIds = [
       'hero',
       'about',
-      'why-attend',
       'highlights',
       'attractions',
       'activities',
       'venue',
       'leadership',
       'memories',
-      'videos',
       'timeline',
       'faq',
       'register',
@@ -51,9 +49,7 @@ export function Navbar({ onOpenPosterModal }: NavbarProps) {
       for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= probe) {
-          if (id === 'why-attend') {
-            current = 'about';
-          } else if (id === 'attractions' || id === 'activities') {
+          if (id === 'attractions' || id === 'activities') {
             current = 'highlights';
           } else if (id === 'timeline' || id === 'faq') {
             current = 'memories';

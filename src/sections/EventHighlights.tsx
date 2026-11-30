@@ -75,10 +75,11 @@ export function EventHighlights() {
         const rotateY = tClamped * 24; // Left side faces slightly left (-), right side faces slightly right (+)
         const rotateZ = tClamped * 4.2;
 
-        /* Smooth edge fade so cards dissolve gracefully before reaching edges */
+        /* Gentle edge fade so side & mobile cards stay clearly visible */
+        const fadeThreshold = stageWidth < 640 ? 1.05 : 0.88;
         const edgeFade = Math.max(
           0,
-          Math.min(1, 1 - Math.max(0, absT - 0.72) * 2.3)
+          Math.min(1, 1 - Math.max(0, absT - fadeThreshold) * 1.9)
         );
 
         el.style.transform = `translate3d(calc(-50% + ${x.toFixed(
@@ -231,14 +232,10 @@ export function EventHighlights() {
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         onPointerLeave={handlePointerUp}
-        className="relative mt-8 sm:mt-10 h-[420px] sm:h-[470px] w-full overflow-hidden select-none touch-pan-y cursor-grab active:cursor-grabbing"
+        className="carousel-edge-mask relative mt-8 sm:mt-10 h-[420px] sm:h-[470px] w-full overflow-hidden select-none touch-pan-y cursor-grab active:cursor-grabbing"
         style={{
           perspective: '1400px',
           transformStyle: 'preserve-3d',
-          maskImage:
-            'linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)',
         }}
       >
         {EXPERIENCES.map((item, idx) => (

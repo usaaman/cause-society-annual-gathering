@@ -2,13 +2,13 @@
 
 # ✨ CAUSE Society — 2nd Annual Gathering × Qawali Evening 2026
 
-**Software Engineering Department (`BS SE & AI`) • Capital University of Science & Technology (CUST), Islamabad**  
+**Department of Software Engineering & AI (`BS SE & AI`) • Capital University of Science & Technology (CUST), Islamabad**  
 Presented by **CAUSE Society** & the **Artificial Intelligence Community**
 
 [![Event Date](https://img.shields.io/badge/Date-19%20December%202026-e6b84c?style=for-the-badge&logoColor=0b071a)](https://tally.so/r/2jalWj)
 [![Time](https://img.shields.io/badge/Doors%20Open-11%3A00%20AM-4a154b?style=for-the-badge)](#event-at-a-glance)
 [![Venue](https://img.shields.io/badge/Venue-AVIOR%20Marquee%20Islamabad-171226?style=for-the-badge)](#venue--directions)
-[![Registration](https://img.shields.io/badge/Registration-Open%20on%20Tally-c8973a?style=for-the-badge)](https://tally.so/r/2jalWj)
+[![Registration](https://img.shields.io/badge/Registration-Open-c8973a?style=for-the-badge)](https://tally.so/r/2jalWj)
 
 <br />
 
@@ -30,7 +30,7 @@ Presented by **CAUSE Society** & the **Artificial Intelligence Community**
 | **Date** | Saturday, **19th December 2026** |
 | **Time** | **11:00 AM** Onwards |
 | **Venue** | **AVIOR Marquee**, Main Gulberg Expressway, Islamabad |
-| **Organizers** | Software Engineering Department (`BS SE & AI`), **CAUSE Society** & **AI Community**, CUST |
+| **Organizers** | Department of Software Engineering & AI (`BS SE & AI`), **CAUSE Society** & **AI Community**, CUST |
 | **Open To** | CUST BS SE & AI students, other departments & CUST Alumni |
 | **Entry Policy** | Advance registration is **mandatory** (no entry without pass) |
 | **Dress Code** | No strict dress code — wear whatever you are comfortable in |
@@ -67,20 +67,20 @@ The site alternates cleanly between **Dark Royal Indigo** (`#0b071a`) and tactil
 
 1. **Preloader & Hero (`HeroSection`)** — Branded animated entrance, multi-narrative hero slides, live countdown to `19 Dec 2026 • 11:00 AM`, official poster lightbox modal, and a 6-column quick-facts strip.
 2. **Event Introduction (`EventIntroduction`)** — Cusped Mughal arch visual showcase (`MughalArchShowcase`) paired with editorial storytelling copy (`"BEYOND CLASSROOMS. BEYOND CODE."`).
-3. **Why Attend (`WhyAttend`)** — Sticky arched 3D-tilt stage (`WhyAttendStage`) synchronized with key event reasons.
-4. **Curated Highlights (`EventHighlights`)** — Editorial spotlight panels and arched pillars (`HighlightPanel`) covering the Gathering, Qawali Night, AVIOR Marquee, Gorilla Special Attraction, Games & Entertainment, and Memories.
-5. **Major Attractions (`AttractionsSpotlight`)** — Dedicated spotlight for **Qawali Night** alongside the **Gorilla Special Attraction** mascot showcase with an expandable teaser note.
-6. **Activities & Surprises (`ActivitiesAndSurprises`)** — Interactive 7-category activity explorer and 3 wax-sealed mystery teaser reveals.
-7. **Venue & Directions (`AviorVenue`)** — Main **AVIOR Marquee** photograph, verified venue logistics (timings, parking, mandatory registration policy), direct Registration CTA, and embedded Google Map (`VenueLocationMap`).
-8. **Leadership Messages (`LeadershipMessages`)** — Three distinct editorial portrait compositions honoring CUST Software Engineering & CAUSE leadership:
-   - **Dr. Nadeem Anjum** — Head of Department (HOD)
+3. **Curated Highlights (`EventHighlights`)** — Interactive 3D convex experience carousel covering the Gathering, Qawali Evening, AVIOR Marquee, Gorilla Special Attraction, Games & Entertainment, and Memories.
+4. **Major Attractions (`AttractionsSpotlight`)** — Dedicated spotlight for **Qawali Evening** alongside the **Gorilla Special Attraction** mascot showcase with an expandable teaser note.
+5. **Activities & Surprises (`ActivitiesAndSurprises`)** — Interactive 7-category activity explorer and 3 wax-sealed mystery teaser reveals.
+6. **Venue & Directions (`AviorVenue`)** — Interactive 4-view **AVIOR Marquee** showcase + 3 animated side thumbnails, verified venue logistics, and embedded Google Map (`VenueLocationMap`).
+7. **Leadership Messages (`LeadershipMessages`)** — Dedicated Leadership & Alumni Voices compositions honoring CUST & CAUSE leadership:
+   - **Dr. Nadeem Anjum** — Head of Department (Software Engineering)
    - **Syed Awais Haider** — Patron, CAUSE Society
    - **Muhammad Sultan** — President, CAUSE Society
-9. **Memories Archive (`MemoriesArchive`)** — Editorial photo & video lightbox mosaic (`MemoriesLightbox`) supporting both photographs and video clips with keyboard/touch navigation.
-10. **Event Timeline (`EventTimeline`)** — Interactive numbered evening flow from 11:00 AM guest arrival through Games, Gorilla Special Attraction, Qawali Night, Dinner, and Closing Celebrations.
-11. **Essential Info (`FaqSection`)** — Authoritative `"GOOD TO KNOW"` accordion covering timings, fees, discounts, eligibility across departments, dress code, parking, and direct contact/registration actions.
-12. **Discount & Registration (`DiscountRegistration`)** — Interactive die-cut metallic foil ticket (`EventTicket`), 4-tier pricing ledger, registration instructions, and direct Tally CTA.
-13. **Final CTA & Footer (`FinalCTA`, `Footer`)** — Parallax twilight Mughal-arch closing banner and architectural campaign footer with Lenis smooth section scrolling.
+   - **Mr. Fasih ur Rehman** & **Hafiz Mubeen** — Alumni Leaders Messages
+8. **Memories Archive (`MemoriesArchive`)** — Editorial photo & video lightbox mosaic (`MemoriesLightbox`) supporting both photographs and video clips with keyboard/touch navigation.
+9. **Event Timeline (`EventTimeline`)** — Interactive numbered evening flow from 11:00 AM guest arrival through Games, Gorilla Special Attraction, Qawali Evening, Dinner, and Closing Celebrations.
+10. **Essential Info (`FaqSection`)** — Authoritative `"GOOD TO KNOW"` accordion covering timings, fees, discounts, refund policy, dress code, parking, and direct contact/registration actions.
+11. **Discount & Registration (`DiscountRegistration`)** — Official Pass Categories & Discounts row paired with the interactive die-cut metallic foil Early Bird ticket (`EventTicket`) and Official Payment Methods with direct Upload Here registration links.
+12. **Final CTA & Footer (`FinalCTA`, `Footer`)** — Parallax twilight Mughal-arch closing banner and architectural campaign footer with Lenis smooth section scrolling.
 
 ---
 
@@ -105,14 +105,13 @@ annual gathering/
 ├── public/
 │   └── media/                  # Event photography, venue photo, poster, portraits & textures
 └── src/
-    ├── App.tsx                 # Page composition, Lenis MotionConfig, Poster modal, Tally CTA handler
+    ├── App.tsx                 # Page composition, Lenis MotionConfig, Poster modal, Registration handler
     ├── main.tsx
     ├── config/
     │   └── eventData.ts        # Single source of truth for copy, pricing, venue, leadership & media
     ├── motion/                 # GSAP registration, Lenis smooth scroll provider & motion variants
     ├── styles/                 # Design tokens (tokens.css) and parchment/arch utilities (globals.css)
     ├── components/
-    │   ├── features/           # WhyAttend interactive stage
     │   ├── hero/               # Hero background, content & live countdown
     │   ├── highlights/         # HighlightPanel cards
     │   ├── layout/             # Navbar, MobileNavigation & SectionShell
@@ -153,13 +152,13 @@ npm run preview
 
 ## ⚙️ Updating Event Data
 
-All event dates, pricing tiers, Tally URLs, venue details, leadership info, memories media paths, timeline milestones, and FAQ items are centralized in [`src/config/eventData.ts`](./src/config/eventData.ts). Media assets live inside `public/media/`.
+All event dates, pricing tiers, registration links, venue details, leadership info, memories media paths, timeline milestones, and FAQ items are centralized in [`src/config/eventData.ts`](./src/config/eventData.ts). Media assets live inside `public/media/`.
 
 ---
 
 <div align="center">
 
 **MADE FOR THE MOMENTS THAT MATTER.**  
-© 2026 Cause Society — Software Engineering Department, Capital University of Science & Technology (CUST), Islamabad.
+© 2026 Cause Society — Department of Software Engineering & AI, Capital University of Science & Technology (CUST), Islamabad.
 
 </div>

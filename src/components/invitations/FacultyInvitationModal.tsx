@@ -222,10 +222,20 @@ export function FacultyInvitationModal({
               })}
             </div>
 
-            <p className="mt-2.5 flex items-start gap-2 text-[11px] leading-relaxed text-[#4a3824]">
-              <Upload className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8a6421]" />
-              <span>{EVENT_DATA.payment.screenshotRequirement}</span>
-            </p>
+            <div className="mt-2.5 flex flex-col gap-2.5 rounded-xl border border-[#9a742b]/30 bg-[#faf2e3]/90 p-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="flex items-start sm:items-center gap-2 text-[11px] leading-relaxed text-[#4a3824]">
+                <Upload className="mt-0.5 sm:mt-0 h-3.5 w-3.5 shrink-0 text-[#8a6421]" />
+                <span>{EVENT_DATA.payment.screenshotRequirement}</span>
+              </p>
+              <a
+                href={EVENT_DATA.registration.googleFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center justify-center rounded-full border border-[#5a1752] bg-[#5a1752] px-3.5 py-1 text-[10.5px] font-semibold tracking-[0.08em] text-[#f8f4ec] uppercase transition-colors hover:bg-[#171226] hover:text-[#f7d97e]"
+              >
+                Upload Here →
+              </a>
+            </div>
           </div>
 
           {/* Host Leadership Signatories */}

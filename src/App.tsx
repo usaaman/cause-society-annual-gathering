@@ -8,7 +8,6 @@ import { ScrollProgressBar } from './components/ui/ScrollProgressBar';
 import { Navbar } from './components/layout/Navbar';
 import { HeroSection } from './sections/HeroSection';
 import { EventIntroduction } from './sections/EventIntroduction';
-import { WhyAttend } from './sections/WhyAttend';
 import { EventHighlights } from './sections/EventHighlights';
 import { AttractionsSpotlight } from './sections/AttractionsSpotlight';
 import { ActivitiesAndSurprises } from './sections/ActivitiesAndSurprises';
@@ -91,13 +90,10 @@ export function App() {
             {/* 2. Event Introduction (Old Parchment) */}
             <EventIntroduction />
 
-            {/* 3. Why Attend (Dark) */}
-            <WhyAttend />
-
-            {/* 4. Event Highlights (Old Parchment) */}
+            {/* 3. Event Highlights (Old Parchment -> Dark transition preserved by Highlights carousel) */}
             <EventHighlights />
 
-            {/* 5. Qawali Night & Gorilla Special Attraction (Dark) */}
+            {/* 4. Qawali Evening & Gorilla Special Attraction (Dark) */}
             <AttractionsSpotlight />
 
             {/* 6. Activities, Games & Mystery Surprises (Old Parchment) */}

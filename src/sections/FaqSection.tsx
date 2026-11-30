@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Minus, Plus } from 'lucide-react';
+import { ArrowDownRight, Minus, Plus } from 'lucide-react';
 import { EVENT_DATA, FAQ_CONTENT } from '../config/eventData';
 import { EDITORIAL_EASE } from '../motion/variants';
+import { useSmoothScroll } from '../motion/SmoothScrollProvider';
 import { SectionShell } from '../components/layout/SectionShell';
 
 /**
@@ -13,6 +14,7 @@ import { SectionShell } from '../components/layout/SectionShell';
 export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(FAQ_CONTENT.items[0].id);
   const prefersReducedMotion = useReducedMotion();
+  const { scrollToTarget } = useSmoothScroll();
 
   const toggleItem = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -172,8 +174,18 @@ export function FaqSection() {
                         <p className="text-sm sm:text-[15px] leading-[1.72] text-[#3a2c1e]">
                           {item.answer}
                         </p>
-                        {(item.contactPhone || item.contactEmail) && (
+                        {(item.scrollTarget || item.contactPhone || item.contactEmail) && (
                           <div className="mt-3 flex flex-wrap gap-2">
+                            {item.scrollTarget && (
+                              <button
+                                type="button"
+                                onClick={() => scrollToTarget(item.scrollTarget!)}
+                                className="inline-flex items-center gap-1.5 rounded-full border border-[#5a1752] bg-[#5a1752] px-4 py-1.5 text-xs font-semibold text-[#f8f4ec] transition-colors hover:bg-[#171226] hover:text-[#f7d97e] cursor-pointer"
+                              >
+                                <span>{item.scrollButtonLabel ?? 'Official Pass Categories & Discounts'}</span>
+                                <ArrowDownRight className="h-3.5 w-3.5" />
+                              </button>
+                            )}
                             {item.contactHref && item.contactPhone && (
                               <a
                                 href={item.contactHref}

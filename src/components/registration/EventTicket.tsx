@@ -189,12 +189,12 @@ export function EventTicket({ pricing }: EventTicketProps) {
                   : { opacity: [0.85, 1, 0.85] }
               }
               transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#f7d97e]/60 bg-gradient-to-r from-[#4a154b]/85 to-[#2c0b33]/85 px-3.5 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#f7d97e] uppercase"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#f7d97e]/75 bg-gradient-to-r from-[#5a1752]/95 to-[#2c0b33]/95 px-3.5 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#f7d97e] uppercase shadow-[0_0_18px_rgba(247,217,126,0.2)]"
             >
               <Sparkles className="h-3 w-3" />
               <span>
                 {hasLivePrice && savingsPct > 0
-                  ? `${savingsPct}% Early Discount`
+                  ? `${savingsPct}% Early Discount • Early Birds Only`
                   : pricing.discountBadgeLabel}
               </span>
             </motion.span>
@@ -213,6 +213,16 @@ export function EventTicket({ pricing }: EventTicketProps) {
                 × Qawali Evening
               </span>
             </h3>
+          </div>
+
+          {/* Early Birds Only + Only 75 Seats Highlight Strip */}
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#f7d97e]/70 bg-[#1c0e35] px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] text-[#f7d97e] uppercase">
+              Early Birds Only — PKR 3,500
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e6b84c]/60 bg-[#4a154b]/80 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] text-[#fff1c2] uppercase">
+              Only 75 Seats Available
+            </span>
           </div>
 
           {/* Verified Poster Event Logistics inside Ticket */}
@@ -248,8 +258,10 @@ export function EventTicket({ pricing }: EventTicketProps) {
           {/* Animated Pricing Readout Strip */}
           <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-[#e6b84c]/20 pt-5">
             <div>
-              <span className="block text-[10px] font-semibold tracking-[0.22em] text-[#c7bfd4] uppercase">
-                {hasLivePrice ? 'Discounted Registration Fee' : 'Registration Fee'}
+              <span className="block text-[10.5px] font-semibold tracking-[0.2em] text-[#f7d97e] uppercase">
+                {hasLivePrice
+                  ? 'Early Bird Discounted Fee (For Early Birds Only)'
+                  : 'Registration Fee'}
               </span>
 
               {hasLivePrice &&

@@ -550,6 +550,147 @@ export function LeadershipMessages() {
             </div>
           </motion.article>
         </CursorTiltWrapper>
+
+        {/* ====================================================================
+            4. ALUMNI LEADERS MESSAGES — HALF-HALF BALANCED ROW
+            ==================================================================== */}
+        <div className="pt-4 sm:pt-6">
+          <div className="mb-10 flex flex-col gap-3 border-t border-b border-[#4a3219]/20 py-7 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, x: -12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
+                className="mb-2.5 inline-flex items-center gap-3"
+              >
+                <span className="h-[1px] w-8 bg-[#8a6421]" />
+                <span className="text-[11px] font-semibold tracking-[0.26em] text-[#7a5422] uppercase">
+                  {LEADERSHIP_CONTENT.alumniEyebrow}
+                </span>
+              </motion.div>
+
+              <motion.h3
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{ duration: 0.75, ease: EDITORIAL_EASE }}
+                className="font-serif-display text-3xl sm:text-4xl font-semibold tracking-[0.02em] text-[#1c140d]"
+              >
+                {LEADERSHIP_CONTENT.alumniHeadline}
+              </motion.h3>
+            </div>
+
+            <p className="font-serif-display italic text-base sm:text-lg text-[#5a1752]">
+              Reflections from CAUSE &amp; CUST alumni who paved the way.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-stretch">
+            {LEADERSHIP_CONTENT.alumniProfiles.map((alumni, idx) => (
+              <CursorTiltWrapper
+                key={alumni.id}
+                shiftRange={5}
+                tiltRange={3.5}
+                className="h-full"
+              >
+                <motion.article
+                  initial={
+                    prefersReducedMotion
+                      ? false
+                      : { opacity: 0, y: 28, scale: 0.985 }
+                  }
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.8,
+                    delay: idx * 0.12,
+                    ease: EDITORIAL_EASE,
+                  }}
+                  className="relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] border border-[#4a3219]/22 bg-[#ede3d2]/85 p-6 sm:p-8 lg:p-9 shadow-[0_24px_60px_rgba(38,24,12,0.12)]"
+                >
+                  <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#e6b84c]/12 blur-2xl" />
+
+                  <div>
+                    <div className="mb-6 flex flex-col gap-5 sm:flex-row sm:items-center">
+                      <div className="w-28 sm:w-32 shrink-0">
+                        <PortraitFrame
+                          src={alumni.portraitSrc}
+                          alt={alumni.portraitAlt}
+                          roleTitle={alumni.roleLabel}
+                          shape="medallion"
+                          tone="dark"
+                        />
+                      </div>
+
+                      <div className="min-w-0">
+                        <span className="text-[10.5px] font-semibold tracking-[0.22em] text-[#7a5422] uppercase">
+                          {alumni.roleLabel}
+                        </span>
+                        <h4 className="font-serif-display mt-1 text-2xl sm:text-[26px] font-semibold text-[#1c140d]">
+                          {alumni.name}
+                        </h4>
+                        <p className="mt-0.5 text-[11px] font-semibold tracking-[0.15em] text-[#5a1752] uppercase">
+                          {alumni.designation}
+                        </p>
+                        <p className="mt-1 text-xs text-[#5e4830]">
+                          {alumni.departmentLine}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="border-t border-[#4a3219]/15 pt-5">
+                      <Quote
+                        className="mb-3 h-7 w-7 text-[#9a742b]/65"
+                        strokeWidth={1.3}
+                      />
+                      <div className="space-y-3.5">
+                        {alumni.messageParagraphs.map((para, pIdx) => (
+                          <motion.p
+                            key={pIdx}
+                            initial={
+                              prefersReducedMotion ? false : { opacity: 0, y: 10 }
+                            }
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.25 }}
+                            transition={{
+                              duration: 0.6,
+                              delay: 0.1 + pIdx * 0.08,
+                              ease: EDITORIAL_EASE,
+                            }}
+                            className="font-serif-display text-[17px] sm:text-lg leading-[1.68] text-[#2b1f13]"
+                          >
+                            {para}
+                          </motion.p>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-7 flex items-center justify-between border-t border-[#4a3219]/18 pt-4">
+                    <div className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.2em] text-[#7a5422] uppercase">
+                      <CauseLogo variant="mark" tone="dark" className="h-4 w-4" />
+                      <span>Alumni Leadership Note</span>
+                    </div>
+                    <motion.span
+                      initial={
+                        prefersReducedMotion
+                          ? false
+                          : { clipPath: 'inset(0% 100% 0% 0%)' }
+                      }
+                      whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+                      viewport={{ once: true, amount: 0.5 }}
+                      transition={{ duration: 0.9, delay: 0.22, ease: SILK_EASE }}
+                      className="font-script-accent text-3xl text-[#5a1752]"
+                    >
+                      {alumni.signatureText}
+                    </motion.span>
+                  </div>
+                </motion.article>
+              </CursorTiltWrapper>
+            ))}
+          </div>
+        </div>
       </div>
     </SectionShell>
   );

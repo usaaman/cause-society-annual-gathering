@@ -8,7 +8,7 @@ import { SectionShell } from '../components/layout/SectionShell';
 
 /**
  * Additional Phase — Major Event Attractions:
- * 1. Qawali Night Spotlight ("AN EVENING OF MUSIC & MAGIC")
+ * 1. Qawali Evening Spotlight ("AN EVENING OF MUSIC & MAGIC")
  * 2. Special Attraction Mascot Teaser ("SOMETHING UNEXPECTED IS COMING..." / "GORILLA IS COMING")
  */
 export function AttractionsSpotlight() {
@@ -64,7 +64,7 @@ export function AttractionsSpotlight() {
       />
 
       <div ref={stageRef} className="relative z-10 space-y-20 sm:space-y-24">
-        {/* 1. QAWALI NIGHT — MAJOR EVENT ATTRACTION */}
+        {/* 1. QAWALI EVENING — MAJOR EVENT ATTRACTION */}
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">
             <motion.div

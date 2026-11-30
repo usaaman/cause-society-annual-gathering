@@ -1,50 +1,30 @@
-import { useEffect, useRef } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { MapPin } from 'lucide-react';
+import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { MapPin, Sparkles } from 'lucide-react';
 import { VENUE_EXPERIENCE } from '../config/eventData';
 import { EDITORIAL_EASE, SILK_EASE } from '../motion/variants';
-import { ensureGsapRegistered, gsap } from '../motion/gsapConfig';
 import { SectionShell } from '../components/layout/SectionShell';
 import { VenueLocationMap } from '../components/venue/VenueLocationMap';
 
 /**
  * Phase 5 — AVIOR Marquee Cinematic Venue Experience ("AN EVENING IN A SETTING TO REMEMBER")
- * Streamlined to showcase a single AVIOR Marquee hero photograph alongside
- * verified venue details and an interactive Google Map.
+ * Asymmetric Split Showcase:
+ * - Left (8 cols): Active large AVIOR Marquee photograph with clean editorial caption card below
+ * - Right (4 cols): 3 animated venue thumbnails — clicking any swaps it into the main view
+ * - Followed by Venue Information & Interactive Google Map
  */
 export function AviorVenue() {
-  const bannerRef = useRef<HTMLDivElement>(null);
-  const bannerImgRef = useRef<HTMLImageElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
   const prefersReducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    if (prefersReducedMotion || !bannerRef.current || !bannerImgRef.current) {
-      return;
-    }
-    ensureGsapRegistered();
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        bannerImgRef.current,
-        { yPercent: -5 },
-        {
-          yPercent: 6,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: bannerRef.current,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.5,
-          },
-        }
-      );
-    }, bannerRef);
-
-    return () => ctx.revert();
-  }, [prefersReducedMotion]);
+  const gallery = VENUE_EXPERIENCE.gallery;
+  const activePhoto = gallery[activeIndex];
+  const sidePhotos = gallery
+    .map((photo, idx) => ({ photo, idx }))
+    .filter(({ idx }) => idx !== activeIndex);
 
   return (
-    <SectionShell id="venue" tone="dark" className="py-20 sm:py-28 overflow-hidden">
+    <SectionShell id="venue" tone="dark" className="py-20 sm:py-28 overflow-x-clip">
       {/* Top Antique Gold Divider & Subtle Atmospheric Background */}
       <div
         aria-hidden="true"
@@ -59,7 +39,7 @@ export function AviorVenue() {
         className="bg-paper-patina-dark pointer-events-none absolute inset-0"
       />
 
-      <div className="relative z-10 space-y-14 sm:space-y-18">
+      <div className="relative z-10 space-y-12 sm:space-y-16">
         {/* Editorial Section Header */}
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between border-b border-[#e6b84c]/22 pb-8">
           <div>
@@ -98,48 +78,128 @@ export function AviorVenue() {
           </motion.p>
         </div>
 
-        {/* 1. Cinematic Venue Showcase Banner + Storytelling Overlay */}
-        <motion.div
-          ref={bannerRef}
-          initial={
-            prefersReducedMotion
-              ? false
-              : { opacity: 0, clipPath: 'inset(6% 0% 0% 0% round 1.5rem)' }
-          }
-          whileInView={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 1.5rem)' }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 1, ease: SILK_EASE }}
-          className="relative overflow-hidden rounded-3xl border border-[#e6b84c]/45 bg-[#070412] shadow-[0_30px_80px_rgba(7,4,18,0.8)]"
-        >
-          <div className="relative h-[320px] sm:h-[440px] lg:h-[500px] overflow-hidden">
-            <img
-              ref={bannerImgRef}
-              src={VENUE_EXPERIENCE.heroBannerImage.src}
-              alt={VENUE_EXPERIENCE.heroBannerImage.alt}
-              className="absolute -top-[8%] h-[116%] w-full object-cover object-center will-change-transform"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#070412] via-[#0b071a]/45 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#070412]/90 via-[#070412]/40 to-transparent" />
+        {/* 1. Balanced Asymmetric Venue Showcase: Main Photo Left + 3 Animated Side Thumbnails Right */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7 items-stretch">
+          {/* LEFT (8 cols): Main AVIOR Marquee Image + Clean Description Strip Beneath */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, ease: SILK_EASE }}
+            className="lg:col-span-8 flex flex-col overflow-hidden rounded-3xl border border-[#e6b84c]/45 bg-[#070412] shadow-[0_28px_75px_rgba(7,4,18,0.8)]"
+          >
+            {/* Main Clear Image Area (No Text Clutter Covering Architecture) */}
+            <div className="relative h-[280px] sm:h-[360px] lg:h-[410px] w-full overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activePhoto.id}
+                  src={activePhoto.src}
+                  alt={activePhoto.alt}
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 1 }
+                      : { opacity: 0, scale: 1.05 }
+                  }
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, scale: 0.98 }
+                  }
+                  transition={{ duration: 0.45, ease: SILK_EASE }}
+                  className="h-full w-full object-cover object-center"
+                />
+              </AnimatePresence>
 
-            {/* Top Right Venue Emblem Tag */}
-            <div className="absolute top-5 right-5 sm:top-7 sm:right-7 inline-flex items-center gap-2 rounded-full border border-[#e6b84c]/50 bg-[#070412]/80 px-4 py-1.5 text-[10.5px] font-semibold tracking-[0.2em] text-[#f7d97e] uppercase backdrop-blur-md">
-              <MapPin className="h-3.5 w-3.5" />
-              <span>AVIOR Marquee • Islamabad</span>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070412]/70 via-transparent to-[#070412]/25" />
+
+              <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e6b84c]/55 bg-[#070412]/82 px-3.5 py-1 text-[10px] font-semibold tracking-[0.18em] text-[#f7d97e] uppercase backdrop-blur-md">
+                  <Sparkles className="h-3 w-3" />
+                  <span>{activePhoto.title}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e6b84c]/45 bg-[#070412]/82 px-3.5 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#eae4f2] uppercase backdrop-blur-md">
+                  <MapPin className="h-3 w-3 text-[#f7d97e]" />
+                  <span>AVIOR Marquee • Islamabad</span>
+                </span>
+              </div>
             </div>
 
-            {/* Bottom Left Storytelling Overlay */}
-            <div className="absolute bottom-6 left-6 right-6 sm:bottom-10 sm:left-10 max-w-2xl">
-              <h3 className="font-serif-display text-2xl sm:text-4xl font-semibold text-[#f8f4ec]">
+            {/* Clean Editorial Copy Bar Below Main Photo */}
+            <div className="flex-1 border-t border-[#e6b84c]/25 bg-gradient-to-br from-[#110a26] to-[#070412] p-6 sm:p-7">
+              <h3 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#f8f4ec]">
                 {VENUE_EXPERIENCE.storyTitle}
               </h3>
-              <div className="mt-3 space-y-2.5 text-xs sm:text-[15px] leading-[1.7] text-[#eae4f2]">
+              <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs sm:text-sm leading-[1.7] text-[#dbd3e8]">
                 {VENUE_EXPERIENCE.storyParagraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
               </div>
             </div>
+          </motion.div>
+
+          {/* RIGHT (4 cols): 3 Animated Clickable Venue Perspective Cards */}
+          <div className="lg:col-span-4 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3">
+            {sidePhotos.map(({ photo, idx }, orderIdx) => (
+              <motion.button
+                key={photo.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, x: 24 }
+                }
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.65,
+                  delay: orderIdx * 0.1,
+                  ease: EDITORIAL_EASE,
+                }}
+                whileHover={
+                  prefersReducedMotion ? undefined : { scale: 1.025, y: -3 }
+                }
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+                aria-label={`View ${photo.title} in main frame`}
+                data-cursor="interactive"
+                className="group relative h-44 sm:h-48 lg:h-auto min-h-[168px] overflow-hidden rounded-2xl border border-[#e6b84c]/38 bg-[#070412] text-left shadow-[0_18px_45px_rgba(7,4,18,0.65)] transition-colors duration-300 hover:border-[#f7d97e] cursor-pointer"
+              >
+                <motion.img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  animate={
+                    prefersReducedMotion
+                      ? undefined
+                      : { scale: [1, 1.04, 1] }
+                  }
+                  transition={{
+                    duration: 8 + orderIdx * 1.5,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070412] via-[#0b071a]/38 to-transparent" />
+
+                <div className="absolute top-3 right-3 rounded-full border border-[#e6b84c]/45 bg-[#070412]/80 px-2.5 py-0.5 text-[9px] font-semibold tracking-[0.14em] text-[#f7d97e] uppercase backdrop-blur-sm opacity-90 group-hover:bg-[#4a154b] transition-colors">
+                  Click to View
+                </div>
+
+                <div className="absolute bottom-3.5 left-4 right-4">
+                  <span className="block text-[9.5px] font-semibold tracking-[0.18em] text-[#e6b84c] uppercase">
+                    Perspective 0{idx + 1}
+                  </span>
+                  <h4 className="font-serif-display mt-0.5 text-lg font-semibold text-[#f8f4ec] leading-tight">
+                    {photo.title}
+                  </h4>
+                  <p className="mt-0.5 text-[11px] text-[#dbd3e8] line-clamp-1">
+                    {photo.subtitle}
+                  </p>
+                </div>
+              </motion.button>
+            ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* 2. Location, Venue Information & Google Maps */}
         <VenueLocationMap />
