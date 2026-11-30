@@ -623,7 +623,7 @@ export const VENUE_EXPERIENCE = {
     'From welcoming arrivals at 11:00 AM through the evening transition into Qawali Evening, its classical arched windows, illuminated columns, and welcoming halls create a memorable backdrop.',
   ],
   heroBannerImage: {
-    src: '/media/avior-marquee-hero.jpg',
+    src: '/media/avior-sunset-venue.jpg',
     alt: 'AVIOR Marquee wide exterior architectural facade at twilight',
   },
   gallery: [
@@ -631,7 +631,7 @@ export const VENUE_EXPERIENCE = {
       id: 'avior-main-facade',
       title: 'AVIOR Marquee Exterior',
       subtitle: 'Illuminated twilight facade',
-      src: '/media/avior-marquee-hero.jpg',
+      src: '/media/avior-sunset-venue.jpg',
       alt: 'AVIOR Marquee exterior illuminated at twilight',
     },
     {
